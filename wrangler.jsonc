@@ -1,0 +1,10 @@
+{
+  // Bildirim sunucusu. Uygulamanın kendisi GitHub Pages'te durur.
+  "name": "vakit-takvimi",
+  "main": "sunucu/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "vakit-takvimi" }]
+}
