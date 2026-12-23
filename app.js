@@ -34,9 +34,10 @@ function times(p,off,t){
 }
 function state(p,t){
   const today=times(p,0,t);let i=today.findIndex(x=>x>t),next,prev,tomorrow=false;
-  if(i<0){i=0;next=times(p,1,t)[0];prev=today[5];tomorrow=true}
+  let show=today;
+  if(i<0){i=0;show=times(p,1,t);next=show[0];prev=today[5];tomorrow=true}
   else{next=today[i];prev=i?today[i-1]:times(p,-1,t)[5]}
-  return{today,i,next,prev,tomorrow,night:t<today[1]||t>=today[4]};
+  return{today,show,i,next,prev,tomorrow,night:t<today[1]||t>=today[4]};
 }
 function left(ms){const n=Math.max(1,Math.ceil(ms/6e4)),h=Math.floor(n/60),m=n%60;return[h?h+' saat':'',m?m+' dakika':''].filter(Boolean).join(' ')+' kaldı'}
 function hijri(t,tz){
@@ -98,12 +99,13 @@ function tcol(v){const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));if(v<=TC
 function render(){
   const t=now(),p=place(),s=state(p,t),w=curWx();
   document.documentElement.classList.toggle('n',s.night);document.documentElement.classList.toggle('big',st.big);
-  $('#city').textContent=p.name;$('#nname').textContent=(s.tomorrow?'Yarın ':'')+(s.tomorrow?'imsak':NAMES[s.i]);
+  $('#city').textContent=p.name;$('#hij').textContent=hijri(t,p.tz);$('#nname').textContent=(s.tomorrow?'Yarın ':'')+(s.tomorrow?'imsak':NAMES[s.i]);
   $('#ntime').textContent=hm(s.next,p.tz);$('#nleft').textContent=left(s.next-t);
-  $('#date').textContent=fmt(t,p.tz,{day:'numeric',month:'long',weekday:'short'})+', '+hijri(t,p.tz).replace(/ \d+$/,'');
-  $('#rows').innerHTML=NAMES.map((n,i)=>`<li class="${i===s.i?'v':s.tomorrow||i<s.i?'past':''}" ${i===s.i?'aria-current="true"':''}>${n}<b>${hm(i===s.i?s.next:s.today[i],p.tz)}</b></li>`).join('');
+  $('#date').textContent=fmt(+t+(s.tomorrow?864e5:0),p.tz,{day:'numeric',month:'long',weekday:'long'});
+  $('#pt').textContent=s.tomorrow?'Yarının vakitleri':'Bugünün vakitleri';
+  $('#rows').innerHTML=NAMES.map((n,i)=>`<li class="${i===s.i?'v':!s.tomorrow&&i<s.i?'past':''}" ${i===s.i?'aria-current="true"':''}><span>${n}</span><b>${hm(s.show[i],p.tz)}</b></li>`).join('');
   $('#curve').innerHTML=drawCurve(s,t);
-  if(w){const c=w.d.current;$('#nwx').textContent=`${R(c.temperature_2m)}  ${wmo(c.weather_code,c.is_day)[1]}`}else $('#nwx').textContent='';
+  if(w){const c=w.d.current,[ic,tx]=wmo(c.weather_code,c.is_day);$('#nwx').innerHTML=`${icon(ic)}<b>${R(c.temperature_2m)}</b><span>${tx}</span>`}else $('#nwx').innerHTML='';
   renderWx(w,p,s,t);skySet(s,t,w);
 }
 function renderWx(w,p,s,t){
@@ -146,8 +148,8 @@ vec3 A=vec3(.98,.98,1.)*day+vec3(1.,.70,.58)*dusk+vec3(.30,.36,.52)*night,B=vec3
 c=mix(c,mix(B,A,li),m*.93);
 c=mix(c,vec3(.66,.71,.77)*(day+.7*dusk+.3*night),fog*(.35+.5*fb(vec2(q.x*1.2+t*.02,q.y*3.))));
 if(wet>.01){for(int i=0;i<3;i++){float k=float(i);vec2 z=vec2(q.x*(30.+k*16.)+q.y*3.,q.y*(2.6+k)-0.);z.y-=t*(3.2-k*.5);vec2 id=floor(z);z.y+=h(vec2(id.x,k))*7.;id=floor(z);vec2 l=fract(z);c+=wet*(.13-.03*k)*step(.62,h(id+k))*smoothstep(.12,0.,abs(l.x-.5))*smoothstep(0.,.5,l.y)*smoothstep(1.,.7,l.y);}}
-if(snow>.01){for(int i=0;i<4;i++){float k=float(i);vec2 z=q*(9.+k*6.);z.y-=t*(.9-k*.12);z.x+=sin(t*.5+z.y*.6+k)*.35;vec2 id=floor(z);vec2 l=fract(z)-.5-(vec2(h(id),h(id+9.))-.5)*.7;c+=snow*(.75-.12*k)*step(.45,h(id+k*3.))*smoothstep(.13,.03,length(l));}}
-c*=1.-.10*smoothstep(.45,.95,y);c+=(h(gl_FragCoord.xy+fract(t))-.5)/120.;gl_FragColor=vec4(c,1.);}`;
+if(snow>.01){for(int i=0;i<4;i++){float k=float(i);vec2 z=q*(9.+k*6.);z.y-=t*(.9-k*.12);z.x+=sin(t*.5+z.y*.6+k)*.35;vec2 id=floor(z);vec2 l=fract(z)-.5-(vec2(h(id),h(id+9.))-.5)*.7;c+=snow*(.46-.08*k)*step(.45,h(id+k*3.))*smoothstep(.13,.03,length(l));}}
+c*=mix(.84,.74,smoothstep(.35,.95,y))+.16*night;c+=(h(gl_FragCoord.xy+fract(t))-.5)/120.;gl_FragColor=vec4(c,1.);}`;
 let gl,U,sk=null,raf=0,lastF=0;
 function skyInit(){
   const cv=$('#sky');gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl)return;
@@ -165,7 +167,7 @@ function skySet(s,t,w){
     sun:[.12+.76*Math.min(1,Math.max(0,mid)),.44-.43*Math.sqrt(Math.max(0,e))]};
   const gr=ss(.55,1,sk.cov),mix=(a,b,u)=>a.map((x,i)=>x+(b[i]-x)*u),top=mix(mix([33,94,184].map(x=>x*day),[0,0,0],0).map((x,i)=>x+[31,43,107][i]*sk.dusk+[5,10,31][i]*night),[69,87,112].map(x=>x*(day+.62*sk.dusk+.23*night)),gr*.8).map(Math.round);
   $('meta[name=theme-color]').content=`rgb(${top})`;
-  document.documentElement.style.setProperty('--p',gr>.5?`rgba(${night>.5?'22,30,52':'44,60,84'},.55)`:night>.5?'rgba(28,46,96,.5)':sk.dusk>.5?'rgba(48,46,96,.5)':'rgba(24,78,150,.5)');
+  document.documentElement.style.setProperty('--p',gr>.5?`rgba(${night>.5?'16,24,44':'34,48,70'},.72)`:night>.5?'rgba(16,30,68,.72)':sk.dusk>.5?'rgba(36,34,78,.7)':'rgba(13,54,112,.7)');
   skyDraw(performance.now(),true);
 }
 function skyDraw(ts,once){
