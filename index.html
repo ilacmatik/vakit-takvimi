@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vakit Takvimi</title>
+<meta name="description" content="Namaz vakitleri ve hava durumu">
+<meta name="theme-color" content="#7f9496">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vakit Takvimi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="as/icon-192.png">
+<link rel="apple-touch-icon" href="as/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wall" aria-hidden="true"></div>
+<main id="home">
+  <section class="cal">
+    <div class="art" aria-hidden="true"><img class="m" data-as="mid"><img class="b" data-as="bot"><img class="t" data-as="top"></div>
+    <header class="hd"><h1 id="city"></h1>
+      <button id="openSet" class="ib right" aria-label="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/></svg></button>
+    </header>
+    <div class="in">
+      <div class="d"><span class="g" id="day"></span><p><b id="month"></b><span id="wday"></span><small id="hijri"></small></p></div>
+      <div id="rows"></div>
+      <p class="appx">Hesaplanmış, yaklaşık vakittir</p>
+    </div>
+  </section>
+  <button class="w pap" id="wcard"></button>
+</main>
+<main id="wx" hidden>
+  <div class="bd"><div class="art" aria-hidden="true"><img data-as="bind"></div>
+    <header class="hd"><button id="back" class="ib left" aria-label="Takvime dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><h1 id="city2"></h1></header>
+  </div>
+  <div id="wbody"></div>
+</main>
+<dialog id="set" class="pap" aria-labelledby="sh">
+  <h2 id="sh">Ayarlar</h2>
+  <fieldset><legend>Hangi yerin vakti?</legend>
+    <label><input type="radio" name="city" value="bursa"><span>Bursa</span></label>
+    <label><input type="radio" name="city" value="ankara"><span>Ankara</span></label>
+    <label><input type="radio" name="city" value="konum"><span>Bulunduğum yer</span></label>
+  </fieldset>
+  <p id="locmsg" class="msg" role="status"></p>
+  <label class="tg"><input type="checkbox" id="big"><span>Yazılar daha büyük olsun</span></label>
+  <div id="inst"></div>
+  <p class="note">Vakitler Diyanet yöntemiyle hesaplanır, Diyanet takviminden birkaç dakika farklı olabilir. İftar ve imsakta Diyanet takvimini esas alın.</p>
+  <form method="dialog"><button class="btn">Tamam</button></form>
+</dialog>
+<script src="adhan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
