@@ -17,20 +17,18 @@
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<button id="openSet" class="ib" aria-label="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/></svg></button>
 <main>
-  <header class="hero">
-    <h1 id="city"></h1><p id="hij"></p>
-    <p id="nname"></p>
-    <p id="ntime"></p>
-    <p id="nleft"></p>
-    <p id="nwx"></p>
+  <header class="tb">
+    <div><h1 id="city"></h1><p id="hij"></p></div>
+    <button id="openSet" class="ib" aria-label="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/></svg></button>
   </header>
-  <section class="pn" aria-labelledby="pt"><div class="ph"><h2 id="pt">Namaz vakitleri</h2><span id="date"></span></div>
-    <div id="curve" aria-hidden="true"></div><ol id="rows"></ol>
-    <p class="fine">Hesaplanmış, yaklaşık vakittir</p>
+  <section class="hero" aria-label="Sıradaki vakit">
+    <p id="nname"></p><p id="ntime"></p><p id="nleft"></p>
   </section>
-  <div id="wbody"></div>
+  <section class="pn vk" aria-labelledby="pt"><div class="ph"><h2 id="pt"></h2><span id="date"></span></div>
+    <div id="curve" aria-hidden="true"></div><ol id="rows"></ol>
+  </section>
+  <section class="pn wx" id="wbody" aria-label="Hava durumu"></section>
 </main>
 <dialog id="set" aria-labelledby="sh">
   <h2 id="sh">Ayarlar</h2>

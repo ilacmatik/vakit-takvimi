@@ -93,8 +93,6 @@ function drawCurve(s,t){
   <path d="M8 62H352" stroke="#ffffff52" stroke-width="1"/><path d="${CURVE}" fill="none" stroke="#ffffff5c" stroke-width="3" stroke-linecap="round"/><path d="${CURVE}" clip-path="url(#cp)" fill="none" stroke="${day?'#FFD46B':'#DCE6FF'}" stroke-width="3" stroke-linecap="round"/>
   ${CX.map((c,i)=>`<circle cx="${c}" cy="${CY[i]}" r="3.200" fill="#fff"/>`).join('')}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="21" fill="url(#gl)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="${day?'#FFD046':'#F1F5FF'}"/></svg>`;
 }
-const TC=[[-10,'#7F8CFF'],[0,'#5CB8FF'],[10,'#63D6C1'],[18,'#B9DC5A'],[25,'#FFC93D'],[32,'#FF8F3A'],[40,'#F2503B']];
-function tcol(v){const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));if(v<=TC[0][0])return TC[0][1];for(let i=1;i<TC.length;i++)if(v<=TC[i][0]){const u=(v-TC[i-1][0])/(TC[i][0]-TC[i-1][0]),a=h(TC[i-1][1]),b=h(TC[i][1]);return`rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*u))})`}return TC[TC.length-1][1]}
 
 function render(){
   const t=now(),p=place(),s=state(p,t),w=curWx();
@@ -102,15 +100,24 @@ function render(){
   $('#city').textContent=p.name;$('#hij').textContent=hijri(t,p.tz);$('#nname').textContent=(s.tomorrow?'Yarın ':'')+(s.tomorrow?'imsak':NAMES[s.i]);
   $('#ntime').textContent=hm(s.next,p.tz);$('#nleft').textContent=left(s.next-t);
   $('#date').textContent=fmt(+t+(s.tomorrow?864e5:0),p.tz,{day:'numeric',month:'long',weekday:'long'});
-  $('#pt').textContent=s.tomorrow?'Yarının vakitleri':'Bugünün vakitleri';
+  $('#pt').textContent=(s.tomorrow?'Yarın':'Bugün')+' (yaklaşık)';
   $('#rows').innerHTML=NAMES.map((n,i)=>`<li class="${i===s.i?'v':!s.tomorrow&&i<s.i?'past':''}" ${i===s.i?'aria-current="true"':''}><span>${n}</span><b>${hm(s.show[i],p.tz)}</b></li>`).join('');
   $('#curve').innerHTML=drawCurve(s,t);
-  if(w){const c=w.d.current,[ic,tx]=wmo(c.weather_code,c.is_day);$('#nwx').innerHTML=`${icon(ic)}<b>${R(c.temperature_2m)}</b><span>${tx}</span>`}else $('#nwx').innerHTML='';
-  renderWx(w,p,s,t);skySet(s,t,w);
+  renderWx(w,p,s,t);skySet(s,t,w);fit();
 }
+// Tek ekran: kaydırma yok. Yer artarsa güneş çizgisi de görünür. Çok alçak ekranda kaydırmaya izin var.
+function fit(){
+  const h=document.documentElement,m=$('main'),cs=getComputedStyle(m);
+  h.classList.remove('tall','low');
+  if(innerHeight<440){h.classList.add('low');return}
+  const rem=parseFloat(getComputedStyle(h).fontSize);
+  if((innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/rem>=50.5)h.classList.add('tall');
+}
+addEventListener('resize',fit);
+let tab=store.get('tab','saat');
 function renderWx(w,p,s,t){
-  const el=$('#wbody');
-  if(!w){el.innerHTML=`<section class="pn em">${st.err?'Hava durumu alınamadı. İnternet bağlantınızı kontrol edin.<button class="btn s" id="retry">Tekrar dene</button>':'Hava durumu alınıyor'}</section>`;const b=$('#retry');if(b)b.onclick=()=>{st.err=false;render();loadWx(true)};return}
+  const el=$('#wbody');el.classList.toggle('em',!w);
+  if(!w){el.innerHTML=st.err?'<p>Hava durumu alınamadı. İnternet bağlantınızı kontrol edin.</p><button class="btn s" id="retry">Tekrar dene</button>':'<p>Hava durumu alınıyor</p>';const b=$('#retry');if(b)b.onclick=()=>{st.err=false;render();loadWx(true)};return}
   const d=w.d,c=d.current,i0=hourIdx(d,t),H=d.hourly,tz=d.timezone,D=d.daily;
   const pop=v=>v>=10?'%'+Math.round(v/10)*10:'';
   const list=[{t:+t,l:'Şimdi',i:i0,ic:wmo(c.weather_code,c.is_day)[0],v:0,x:c.temperature_2m}];
@@ -118,14 +125,14 @@ function renderWx(w,p,s,t){
   const end=list[list.length-1].t;
   [...s.today,...times(p,1,t)].forEach((x,k)=>{if(x>t&&x<=end)list.push({t:+x,l:NAMES[k%6],i:hourIdx(d,x),v:1})});
   list.sort((a,b)=>a.t-b.t);
-  const lo=Math.min(...D.temperature_2m_min),hi=Math.max(...D.temperature_2m_max),sp=Math.max(1,hi-lo),sc=el.querySelector('.h')?.scrollLeft||0;
-  const f=c.apparent_temperature-c.temperature_2m,W=Math.round(c.wind_speed_10m);
-  el.innerHTML=`<section class="pn"><div class="ph"><h2>Saatlik tahmin</h2></div><div class="h ${list.some(x=>(H.precipitation_probability[x.i]??0)>=10)?'':'dry'}" tabindex="0" role="group" aria-label="Saatlik tahmin">${list.map(x=>`<div class="${x.v?'v':''}">${x.l}${icon(x.ic||wmo(H.weather_code[x.i],H.is_day[x.i])[0])}<small>${pop(H.precipitation_probability[x.i]??0)}</small><b>${R(x.x??H.temperature_2m[x.i])}</b></div>`).join('')}</div></section>
-  <section class="pn"><div class="ph"><h2>7 günlük tahmin</h2></div>${D.time.map((x,i)=>{const a=D.temperature_2m_min[i],b=D.temperature_2m_max[i];return`<div class="k"><span class="a">${i?fmt(x*1000,tz,{weekday:'long'}):'Bugün'}</span>${icon(wmo(D.weather_code[i],1)[0])}<span class="y">${pop(D.precipitation_probability_max[i]??0)}</span><i>${R(a)}</i><span class="rg"><s style="left:${((a-lo)/sp*100).toFixed(1)}%;right:${((hi-b)/sp*100).toFixed(1)}%;background:linear-gradient(90deg,${tcol(a)},${tcol(b)})"></s></span><u>${R(b)}</u></div>`}).join('')}</section>
-  <div class="two"><section class="pn"><h2>Hissedilen</h2><b>${R(c.apparent_temperature)}</b><p>${f<=-2?'Rüzgâr ve nem yüzünden daha soğuk.':f>=2?'Gerçek dereceden daha sıcak.':'Gerçek dereceye yakın.'}</p></section>
-  <section class="pn"><h2>Rüzgâr</h2><div class="wd"><b>${W}<small> km/sa</small></b><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="none" stroke="#ffffff59" stroke-width="2" stroke-dasharray="2 4.280"/><g transform="rotate(${c.wind_direction_10m} 27 27)"><path d="M27 12v29M20.500 34.500L27 42l6.500-7.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><p>${WIND[Math.round(c.wind_direction_10m/45)%8].replace(/^./,x=>x.toLocaleUpperCase('tr'))} esiyor.</p></section></div>
-  <p class="at">Saat ${hm(w.at,tz)} verisi, <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>`;
-  el.querySelector('.h').scrollLeft=sc;
+  const sc=el.querySelector('.h:not(.g7)')?.scrollLeft||0,[ic,tx]=wmo(c.weather_code,c.is_day),P=H.precipitation_probability,Q=D.precipitation_probability_max;
+  const hours=()=>`<div class="h ${list.some(x=>(P[x.i]??0)>=10)?'':'dry'}" tabindex="0" role="group" aria-label="Saatlik tahmin">${list.map(x=>`<div class="${x.v?'v':''}">${x.l}${icon(x.ic||wmo(H.weather_code[x.i],H.is_day[x.i])[0])}<small>${pop(P[x.i]??0)}</small><b>${R(x.x??H.temperature_2m[x.i])}</b></div>`).join('')}</div>`;
+  const week=()=>`<div class="h g7 ${Q.some(x=>x>=10)?'':'dry'}" role="group" aria-label="7 günlük tahmin">${D.time.map((x,i)=>`<div class="${i?'':'v'}">${i?fmt(x*1000,tz,{weekday:'short'}):'Bugün'}${icon(wmo(D.weather_code[i],1)[0])}<small>${pop(Q[i]??0)}</small><b>${R(D.temperature_2m_max[i])}</b><i>${R(D.temperature_2m_min[i])}</i></div>`).join('')}</div>`;
+  el.innerHTML=`<div class="cr">${icon(ic)}<b>${R(c.temperature_2m)}</b><span>${tx}</span><dl><dt>Hissedilen</dt><dd>${R(c.apparent_temperature)}</dd><dt>Rüzgâr</dt><dd>${Math.round(c.wind_speed_10m)} km/sa</dd></dl></div>
+  <div class="tabs"><button data-t="saat" aria-pressed="${tab==='saat'}">Saatlik</button><button data-t="gun" aria-pressed="${tab==='gun'}">7 gün</button></div>
+  ${tab==='gun'?week():hours()}<p class="at"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, saat ${hm(w.at,tz)}</p>`;
+  if(tab!=='gun')el.querySelector('.h').scrollLeft=sc;
+  el.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;store.set('tab',tab);render();$(`.tabs [data-t=${tab}]`).focus({preventScroll:true})});
 }
 
 // Gökyüzü: saate ve havaya göre çizilen canlı arka plan (WebGL, yoksa düz renk).
