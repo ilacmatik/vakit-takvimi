@@ -13,23 +13,66 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="as/icon-192.png">
 <link rel="apple-touch-icon" href="as/icon-180.png">
+<script>try{var g=localStorage.getItem("vt.gor");if(g&&g!=='"gok"')document.documentElement.className="sade ev"+(g==='"ankara"'?" foto":"")}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<main>
+<div id="gece" aria-hidden="true"><div id="foto"></div><canvas id="yildiz"></canvas></div>
+<div id="app">
+<main id="v-vakit" class="view">
   <header class="tb">
     <div><h1 id="city"></h1><p id="hij"></p></div>
+    <button id="hvOz" aria-label="Hava durumu ayrıntısı"></button>
     <button id="openSet" class="ib" aria-label="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/></svg></button>
   </header>
   <section class="hero" aria-label="Sıradaki vakit">
-    <p id="nname"></p><p id="ntime"></p><p id="nleft"></p>
+    <p id="nname"></p><p id="ntime"></p><p id="nleft"></p><p id="krh"></p>
+    <div id="buy"><b id="b1"></b><i>:</i><b id="b2"></b><span id="e1"></span><span id="e2"></span></div>
   </section>
-  <section class="pn vk" aria-labelledby="pt"><div class="ph"><h2 id="pt"></h2><span id="date"></span></div>
+  <div class="iki"><section class="pn vk" aria-labelledby="pt"><div class="ph"><h2 id="pt"></h2><span id="date"></span></div>
     <div id="curve" aria-hidden="true"></div><ol id="rows"></ol>
   </section>
+  <aside id="yan"><div class="ky gun"><b id="yG"></b><span id="yA"></span><em id="yH"></em></div><div class="ky" id="yHic"></div><div class="ky" id="yKr"><span></span><b></b></div></aside></div>
   <section class="pn wx" id="wbody" aria-label="Hava durumu"></section>
 </main>
+<main id="v-takvim" class="view" hidden>
+  <h1 class="bh">Takvim</h1><div class="tabs" id="tkSeg"></div>
+  <section class="dol" id="ims">
+    <div class="ayb"><button id="ayGeri" class="ok" aria-label="Önceki ay">‹</button><b id="ayAd" aria-live="polite"></b><button id="ayIleri" class="ok" aria-label="Sonraki ay">›</button><button id="ayRam" class="cip" aria-pressed="false">Ramazan</button></div>
+    <div class="kay" id="imsBox" tabindex="0" role="region" aria-label="İmsakiye"><ol id="imsT"></ol></div><p class="ince" id="ayYer"></p>
+  </section>
+  <section class="pn dol" id="dini" hidden><div class="kay" tabindex="0" role="region" aria-label="Dini günler"><ul id="diniL"></ul></div><p class="ince">Diyanet takvimine göre</p></section>
+</main>
+<main id="v-zikir" class="view" hidden>
+  <h1 class="bh">Zikir</h1><div class="tabs" id="zkSeg"></div>
+  <section id="zListe" class="pn dol" hidden><ul id="zL" class="kay"></ul><button id="zYeni" class="btn">Yeni zikir</button></section>
+  <button id="zAdlar" hidden><span aria-hidden="true">‹</span>Zikirlerim</button>
+  <div id="sayac" role="button" tabindex="0">
+    <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="134" class="ip"/><circle id="hal" cx="150" cy="150" r="134" pathLength="100" transform="rotate(-90 150 150)"/><g id="boncuk"></g></svg>
+    <div class="orta"><p id="zUst"></p><p id="zSay"></p><p id="zAlt"></p></div>
+    <label id="titre" hidden aria-hidden="true"><input id="titreIn" type="checkbox" switch tabindex="-1"></label>
+  </div>
+  <div class="dug" id="zDug"><button id="zBir">Bir azalt</button><button id="zSifir">Sıfırla</button><button id="zDuz">Başlık</button><button id="zSil">Sil</button></div>
+</main>
+<main id="v-kible" class="view" hidden>
+  <h1 class="bh">Pusula</h1>
+  <div class="kbk"><svg viewBox="0 0 390 432" role="img" aria-label="Kıble pusulası"><circle cx="195" cy="253" r="186" class="kd"/><path d="M195 5V50" class="kust"/>
+    <g id="kbKad"><g class="ktk"><path d="M195 82V90" class="kn0" transform="rotate(0 195 253)"/><path d="M195 82V90" class="" transform="rotate(5 195 253)"/><path d="M195 82V90" class="" transform="rotate(10 195 253)"/><path d="M195 82V90" class="" transform="rotate(15 195 253)"/><path d="M195 82V90" class="" transform="rotate(20 195 253)"/><path d="M195 82V90" class="" transform="rotate(25 195 253)"/><path d="M195 82V90" class="" transform="rotate(30 195 253)"/><path d="M195 82V90" class="" transform="rotate(35 195 253)"/><path d="M195 82V90" class="" transform="rotate(40 195 253)"/><path d="M195 82V90" class="" transform="rotate(45 195 253)"/><path d="M195 82V90" class="" transform="rotate(50 195 253)"/><path d="M195 82V90" class="" transform="rotate(55 195 253)"/><path d="M195 82V90" class="" transform="rotate(60 195 253)"/><path d="M195 82V90" class="" transform="rotate(65 195 253)"/><path d="M195 82V90" class="" transform="rotate(70 195 253)"/><path d="M195 82V90" class="" transform="rotate(75 195 253)"/><path d="M195 82V90" class="" transform="rotate(80 195 253)"/><path d="M195 82V90" class="" transform="rotate(85 195 253)"/><path d="M195 82V90" class="" transform="rotate(90 195 253)"/><path d="M195 82V90" class="" transform="rotate(95 195 253)"/><path d="M195 82V90" class="" transform="rotate(100 195 253)"/><path d="M195 82V90" class="" transform="rotate(105 195 253)"/><path d="M195 82V90" class="" transform="rotate(110 195 253)"/><path d="M195 82V90" class="" transform="rotate(115 195 253)"/><path d="M195 82V90" class="" transform="rotate(120 195 253)"/><path d="M195 82V90" class="" transform="rotate(125 195 253)"/><path d="M195 82V90" class="" transform="rotate(130 195 253)"/><path d="M195 82V90" class="" transform="rotate(135 195 253)"/><path d="M195 82V90" class="" transform="rotate(140 195 253)"/><path d="M195 82V90" class="" transform="rotate(145 195 253)"/><path d="M195 82V90" class="" transform="rotate(150 195 253)"/><path d="M195 82V90" class="" transform="rotate(155 195 253)"/><path d="M195 82V90" class="" transform="rotate(160 195 253)"/><path d="M195 82V90" class="" transform="rotate(165 195 253)"/><path d="M195 82V90" class="" transform="rotate(170 195 253)"/><path d="M195 82V90" class="" transform="rotate(175 195 253)"/><path d="M195 82V90" class="" transform="rotate(180 195 253)"/><path d="M195 82V90" class="" transform="rotate(185 195 253)"/><path d="M195 82V90" class="" transform="rotate(190 195 253)"/><path d="M195 82V90" class="" transform="rotate(195 195 253)"/><path d="M195 82V90" class="" transform="rotate(200 195 253)"/><path d="M195 82V90" class="" transform="rotate(205 195 253)"/><path d="M195 82V90" class="" transform="rotate(210 195 253)"/><path d="M195 82V90" class="" transform="rotate(215 195 253)"/><path d="M195 82V90" class="" transform="rotate(220 195 253)"/><path d="M195 82V90" class="" transform="rotate(225 195 253)"/><path d="M195 82V90" class="" transform="rotate(230 195 253)"/><path d="M195 82V90" class="" transform="rotate(235 195 253)"/><path d="M195 82V90" class="" transform="rotate(240 195 253)"/><path d="M195 82V90" class="" transform="rotate(245 195 253)"/><path d="M195 82V90" class="" transform="rotate(250 195 253)"/><path d="M195 82V90" class="" transform="rotate(255 195 253)"/><path d="M195 82V90" class="" transform="rotate(260 195 253)"/><path d="M195 82V90" class="" transform="rotate(265 195 253)"/><path d="M195 82V90" class="" transform="rotate(270 195 253)"/><path d="M195 82V90" class="" transform="rotate(275 195 253)"/><path d="M195 82V90" class="" transform="rotate(280 195 253)"/><path d="M195 82V90" class="" transform="rotate(285 195 253)"/><path d="M195 82V90" class="" transform="rotate(290 195 253)"/><path d="M195 82V90" class="" transform="rotate(295 195 253)"/><path d="M195 82V90" class="" transform="rotate(300 195 253)"/><path d="M195 82V90" class="" transform="rotate(305 195 253)"/><path d="M195 82V90" class="" transform="rotate(310 195 253)"/><path d="M195 82V90" class="" transform="rotate(315 195 253)"/><path d="M195 82V90" class="" transform="rotate(320 195 253)"/><path d="M195 82V90" class="" transform="rotate(325 195 253)"/><path d="M195 82V90" class="" transform="rotate(330 195 253)"/><path d="M195 82V90" class="" transform="rotate(335 195 253)"/><path d="M195 82V90" class="" transform="rotate(340 195 253)"/><path d="M195 82V90" class="" transform="rotate(345 195 253)"/><path d="M195 82V90" class="" transform="rotate(350 195 253)"/><path d="M195 82V90" class="" transform="rotate(355 195 253)"/></g><path id="kbCiz" d="M195 70V90"/></g><g id="kbHarf"><text data-d="0" class="kh">K</text><text data-d="30" class="ks">30</text><text data-d="60" class="ks">60</text><text data-d="90" class="kh">D</text><text data-d="120" class="ks">120</text><text data-d="150" class="ks">150</text><text data-d="180" class="kh">G</text><text data-d="210" class="ks">210</text><text data-d="240" class="ks">240</text><text data-d="270" class="kh">B</text><text data-d="300" class="ks">300</text><text data-d="330" class="ks">330</text></g>
+    <path id="kbUc" d="M195 122L204.500 141Q195 135.500 185.500 141Z"/>
+    <g id="kbKabe"><circle r="20"/><path d="M-11.500 -8L0 -12L11.500 -8V7.500L0 12L-11.500 7.500ZM0 -4.500V12M-11.500 -8L0 -4.500L11.500 -8"/><path d="M-11.500 -3L0 .5L11.500 -3" class="kus"/></g>
+    <g id="kbOrta"><circle cx="195" cy="253" r="23"/><path id="kbOk" d=""/><text x="195" y="298" id="kbYaz"></text></g></svg></div>
+  <p id="kbYon" class="gz" aria-live="polite"></p><p id="kbDer" aria-hidden="true"></p>
+  <button class="btn" id="kbBas">Pusulayı başlat</button>
+  <p id="kbNot"></p><p id="kbAci"></p>
+</main>
+<main id="v-kaza" class="view" hidden>
+  <h1 class="bh">Kaza</h1><p id="kzOz"></p>
+  <section class="pn"><ul id="kzL"></ul></section>
+  <div class="dug"><button id="kzTop">Gün olarak ekle</button><button id="kzGeri">Geri al</button></div><p class="ince">Toplu giriş için sayının üstüne dokunun.</p>
+</main>
+<nav id="nav" aria-label="Bölümler"><button data-v="vakit" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Vakitler</button><button data-v="takvim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></svg>Takvim</button><button data-v="zikir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.500" r="1.800"/><circle cx="17.500" cy="7.500" r="1.800"/><circle cx="18" cy="13.500" r="1.800"/><circle cx="6" cy="13.500" r="1.800"/><circle cx="6.500" cy="7.500" r="1.800"/><circle cx="12" cy="17" r="2.200"/><path d="M12 19.500V23"/></svg>Zikir</button><button data-v="kible"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>Kıble</button><button data-v="kaza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>Kaza</button></nav>
+</div>
 <dialog id="set" aria-labelledby="sh">
   <h2 id="sh">Ayarlar</h2>
   <fieldset><legend>Hangi yerin vakti?</legend>
@@ -38,6 +81,11 @@
     <label><input type="radio" name="city" value="konum"><span>Bulunduğum yer</span></label>
   </fieldset>
   <p id="locmsg" class="msg" role="status"></p>
+  <fieldset><legend>Görünüm</legend>
+    <label><input type="radio" name="gor" value="gok"><span>Gökyüzü</span></label>
+    <label><input type="radio" name="gor" value="sade"><span>Sade, siyah</span></label>
+    <label><input type="radio" name="gor" value="ankara"><span>Sade, Ankara gecesi</span></label>
+  </fieldset>
   <label class="tg"><input type="checkbox" id="big"><span>Yazılar daha büyük olsun</span></label>
   <section id="push" hidden>
     <h3>Bildirimler</h3>
@@ -50,11 +98,23 @@
       <button type="button" class="btn o" id="poff">Bildirimleri kapat</button>
     </div>
   </section>
+  <section><h3>Diğer</h3>
+    <button type="button" class="btn s" id="ipAc">iPhone sayacı ve bildirim sesi</button>
+    <button type="button" class="btn s" id="yedekAl">Kaza ve zikir yedeğini kopyala</button>
+    <button type="button" class="btn s" id="yedekYukle">Yedekten yükle</button><p id="yMsg" class="msg" role="status"></p>
+  </section>
   <div id="inst"></div>
-  <p class="note">Vakitler Diyanet yöntemiyle hesaplanır, Diyanet takviminden birkaç dakika farklı olabilir. İftar ve imsakta Diyanet takvimini esas alın.</p>
+  <p class="note">Kerahat: güneş doğduktan sonra 45, öğleden önce 10, akşamdan önce 45 dakika olarak alınır. Vakitler Diyanet yöntemiyle hesaplanır, Diyanet takviminden birkaç dakika farklı olabilir. İftar ve imsakta Diyanet takvimini esas alın.</p>
   <form method="dialog"><button class="btn">Tamam</button></form>
 </dialog>
+<dialog id="hv" aria-labelledby="hvT"><h2 id="hvT">Hava durumu</h2><form method="dialog"><button class="btn">Kapat</button></form></dialog>
+<dialog id="ask" aria-labelledby="askT"><form method="dialog"><h2 id="askT"></h2><p id="askP" class="note"></p><input id="askIn" class="gir" autocomplete="off" enterkeyhint="done"><button class="btn" id="askOk" value="ok"></button><button class="btn o" value="" formnovalidate>Vazgeç</button></form></dialog>
+<dialog id="ip" aria-labelledby="ipT"><h2 id="ipT">Kilit ekranında sayaç</h2>
+  <p class="note">iPhone, web uygulamalarına kilit ekranı sayacı ve özel ses izni vermiyor. Ücretsiz Scriptable uygulaması bu işi yapıyor. Kurulum bir kez yapılır.</p>
+  <ol class="adim"><li>App Store’dan <a href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener">Scriptable</a>’ı indirin.</li><li>Önce burada şehrinizi ve görünümü seçin, sonra kodu kopyalayın.<button type="button" class="btn s" id="ipKop">Kodu kopyala</button></li><li>Scriptable’da sağ üstteki + düğmesine basın, kodu yapıştırın. Üstteki ada dokunup Vakit yazın.</li><li>Sağ alttaki oynat düğmesine basın, “Bildirimleri aç ve ses seç”e dokunun, izin verin.</li><li>Kilit ekranına uzun basıp Özelleştir’e dokunun, Scriptable widget’ını ekleyin. Widget’a dokunup Script olarak Vakit’i seçin.</li><li>Ana ekrana da aynı şekilde Scriptable widget’ı ekleyebilirsiniz.</li><li>Bu uygulamadaki bildirimleri kapatın, yoksa çift gelir.</li></ol>
+  <p id="ipMsg" class="msg" role="status"></p><form method="dialog"><button class="btn">Kapat</button></form></dialog>
 <script src="adhan.js"></script>
 <script src="app.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>

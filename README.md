@@ -6,3 +6,7 @@ Aile için namaz vakitleri ve hava durumu uygulaması (PWA).
 - Hava durumu verisi: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
 - Konum ve ayarlar cihazda tutulur; hava durumu için koordinat Open-Meteo'ya gönderilir.
 - Bildirim açılırsa sunucuya (`sunucu/worker.js`, Cloudflare Workers) yalnızca bildirim adresi, şehir adı ve bildirim saatleri gider. Koordinat gönderilmez.
+- Bölümler: vakitler ve kerahat sayacı, imsakiye, dini günler (Diyanet 2027 takvimi), tesbih ve zikirmatik, kıble pusulası, kaza takibi. Zikir ve kaza kayıtları yalnızca cihazda tutulur.
+- Kerahat: güneş doğduktan sonra 45, öğleden önce 10, akşamdan önce 45 dakika.
+- Görünümler: Gökyüzü, Sade siyah, Sade Ankara gecesi.
+- `iphone/vakit.js`: iPhone'daki ücretsiz Scriptable uygulaması için kilit ekranı ve ana ekran widget'ı, ayrı sesli yerel bildirimler.

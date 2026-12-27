@@ -1,5 +1,5 @@
-const V='vakit-e6f13980';
-const FILES=["./", "index.html", "style.css", "app.js", "adhan.js", "manifest.webmanifest", "as/badge.png", "as/figtree-latin-300.woff2", "as/figtree-latin-400.woff2", "as/figtree-latin-500.woff2", "as/figtree-latin-600.woff2", "as/figtree-latin-700.woff2", "as/figtree-latin-ext-300.woff2", "as/figtree-latin-ext-400.woff2", "as/figtree-latin-ext-500.woff2", "as/figtree-latin-ext-600.woff2", "as/figtree-latin-ext-700.woff2", "as/icon-180.png", "as/icon-192.png", "as/icon-512.png", "as/icon-mask.png"];
+const V='vakit-037967e6';
+const FILES=["./", "index.html", "style.css", "app.js", "extras.js", "adhan.js", "iphone/vakit.js", "manifest.webmanifest", "as/ankara.webp", "as/badge.png", "as/figtree-latin-300.woff2", "as/figtree-latin-400.woff2", "as/figtree-latin-500.woff2", "as/figtree-latin-600.woff2", "as/figtree-latin-700.woff2", "as/figtree-latin-ext-300.woff2", "as/figtree-latin-ext-400.woff2", "as/figtree-latin-ext-500.woff2", "as/figtree-latin-ext-600.woff2", "as/figtree-latin-ext-700.woff2", "as/icon-180.png", "as/icon-192.png", "as/icon-512.png", "as/icon-mask.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('vakit-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

@@ -5,7 +5,8 @@ const KEYS=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
 const NAMES=['İmsak','Güneş','Öğle','İkindi','Akşam','Yatsı'];
 const HIJRI=['Muharrem','Safer','Rebiülevvel','Rebiülahir','Cemaziyelevvel','Cemaziyelahir','Recep','Şaban','Ramazan','Şevval','Zilkade','Zilhicce'];
 const store={get(k,d){try{const v=localStorage.getItem('vt.'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('vt.'+k,JSON.stringify(v))}catch{}}};
-const st={city:store.get('city','bursa'),loc:store.get('loc',null),big:store.get('big',false),wx:store.get('wx',null),err:false};
+const st={city:store.get('city','bursa'),loc:store.get('loc',null),gor:store.get('gor','gok'),big:store.get('big',false),wx:store.get('wx',null),err:false};
+const sadeMi=()=>st.gor!=='gok';
 const SUN='<g stroke="#FFCB3D" stroke-width="2.200" stroke-linecap="round"><path d="M16 3.500v3M16 25.500v3M3.500 16h3M25.500 16h3M7.200 7.200l2.100 2.100M22.700 22.700l2.100 2.100M24.800 7.200l-2.100 2.100M9.300 22.700l-2.100 2.100"/></g><circle cx="16" cy="16" r="6" fill="#FFCB3D"/>';
 const CL=(y,c)=>`<path transform="translate(0 ${y})" d="M9.500 24h14a5.500 5.500 0 0 0 .9-10.900 7.800 7.800 0 0 0-15-.9A6 6 0 0 0 9.500 24z" fill="${c||'#fff'}"/>`;
 const MOON='<path d="M20.500 5a11 11 0 1 0 7 15.500A9.500 9.500 0 0 1 20.500 5z" fill="#FFE3A1"/>';
@@ -14,6 +15,10 @@ const ART={gunes:SUN,ay:MOON,parcali:`<g transform="translate(9.500 -1.500) scal
  yagmur:CL(-4,'#E4ECF6')+P('#7CCBFF','M11 23.500l-1.500 4M16.500 23.500l-1.500 4M22 23.500l-1.500 4'),kar:CL(-4,'#fff')+P('#fff','M10.500 24.500v.01M16 27.500v.01M21.500 24.500v.01'),
  firtina:CL(-4,'#C9D4E4')+'<path d="M17 18l-5 7h3.500l-1.500 5 5.500-7.500h-3.500z" fill="#FFCB3D"/>',sis:P('#E4ECF6','M6 11h20M9 16h17M6 21h16')};
 const icon=n=>`<svg viewBox="0 0 32 32" aria-hidden="true">${ART[n]}</svg>`;
+// Vakit simgeleri: hepsi aynı çizgi kalınlığında
+const UF='<path d="M3 18.500h18"/>',VK=[UF+'<path d="M7.500 18.500a4.500 4.500 0 0 1 9 0M12 7.500v3M5.300 11.800l1.500 1.500M18.700 11.800l-1.500 1.500M8 21.500h8"/>',UF+'<path d="M7.500 18.500a4.500 4.500 0 0 1 9 0M4.300 13.300l1.500 1M19.700 13.300l-1.500 1M12 10.500V3.500M9.300 6L12 3.500L14.700 6"/>','<circle cx="12" cy="12" r="4.300"/><path d="M12 2.800v2.400M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M18.500 5.500l-1.700 1.700M7.200 16.800l-1.700 1.700"/>',UF+'<circle cx="12" cy="10.500" r="3.800"/><path d="M12 2.500v1.800M4 10.500h1.800M18.200 10.500H20M6.300 4.800l1.300 1.300M17.700 4.800l-1.300 1.300"/>',UF+'<path d="M7.500 18.500a4.500 4.500 0 0 1 9 0M4.300 13.300l1.500 1M19.700 13.300l-1.500 1M12 3.500v7M9.300 8L12 10.500L14.700 8"/>','<path d="M19 14.800A7.800 7.800 0 1 1 10.200 4.500A6.200 6.200 0 0 0 19 14.800Z"/><path d="M17.500 3.500v4M15.500 5.500h4"/>'];
+const cz=d=>`<svg viewBox="0 0 24 24" class="cz" aria-hidden="true">${d}</svg>`;
+const ZIL='<path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.500 1.500H5zM10.300 20.500a2 2 0 0 0 3.400 0"/>';
 const now=()=>new Date(Date.now()+(window.__shift||0));
 
 function place(){
@@ -39,7 +44,21 @@ function state(p,t){
   else{next=today[i];prev=i?today[i-1]:times(p,-1,t)[5]}
   return{today,show,i,next,prev,tomorrow,night:t<today[1]||t>=today[4]};
 }
-function left(ms){const n=Math.max(1,Math.ceil(ms/6e4)),h=Math.floor(n/60),m=n%60;return[h?h+' saat':'',m?m+' dakika':''].filter(Boolean).join(' ')+' kaldı'}
+function geriSay(ms){const n=Math.max(0,Math.ceil(ms/1000)),z=x=>String(x).padStart(2,'0');return`${Math.floor(n/3600)}:${z(Math.floor(n/60)%60)}:${z(n%60)}`}
+// Kerahat: güneş doğduktan sonra 45, öğleden önce 10, akşamdan önce 45 dakika.
+function kerahat(p,t){
+  const M=6e4,w=[0,1].flatMap(d=>{const x=times(p,d,t);return[[+x[1],+x[1]+45*M],[x[2]-10*M,+x[2]],[x[4]-45*M,+x[4]]]}),on=w.find(([a,b])=>t>=a&&t<b);
+  return on?{on:true,at:on[1]}:{on:false,at:w.find(([a])=>a>t)[0]};
+}
+let cur=null;
+function sayacYaz(){if(!cur)return;const t=now(),k=cur.k;$('#nleft').textContent=geriSay(cur.next-t)+' kaldı';$('#krh').textContent=k.on?`Kerahat vakti, bitmesine ${geriSay(k.at-t)}`:`Kerahate ${geriSay(k.at-t)}`;$('#krh').classList.toggle('on',k.on);if(sadeMi())sadeSay(t,k)}
+// Sade ana ekran: büyük sayaç. Son bir saatte dakika ve saniyeye döner.
+const saDk=ms=>{const m=Math.max(0,Math.floor(ms/6e4)),h=Math.floor(m/60);return(h?h+' sa ':'')+m%60+' dk'};
+function sadeSay(t,k){
+  const n=Math.max(0,Math.floor((cur.next-t)/1000)),z=x=>String(x).padStart(2,'0'),uz=n>=3600;
+  $('#b1').textContent=z(Math.floor(n/(uz?3600:60)));$('#b2').textContent=z(uz?Math.floor(n/60)%60:n%60);$('#e1').textContent=uz?'saat':'dakika';$('#e2').textContent=uz?'dakika':'saniye';
+  const e=$('#yKr');e.classList.toggle('on',k.on);e.children[0].textContent=k.on?'Kerahat bitişine':'Kerahate';e.children[1].textContent=saDk(k.at-t);
+}
 function hijri(t,tz){
   const p=Object.fromEntries(new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{timeZone:tz,day:'numeric',month:'numeric',year:'numeric'}).formatToParts(t).map(x=>[x.type,parseInt(x.value,10)]));
   return`${p.day} ${HIJRI[p.month-1]} ${p.year}`;
@@ -96,24 +115,61 @@ function drawCurve(s,t){
 
 function render(){
   const t=now(),p=place(),s=state(p,t),w=curWx();
-  document.documentElement.classList.toggle('n',s.night);document.documentElement.classList.toggle('big',st.big);
+  document.documentElement.classList.toggle('n',s.night);document.documentElement.classList.toggle('big',st.big);document.documentElement.classList.toggle('sade',sadeMi());document.documentElement.classList.toggle('foto',st.gor==='ankara');
   $('#city').textContent=p.name;$('#hij').textContent=hijri(t,p.tz);$('#nname').textContent=(s.tomorrow?'Yarın ':'')+(s.tomorrow?'imsak':NAMES[s.i]);
-  $('#ntime').textContent=hm(s.next,p.tz);$('#nleft').textContent=left(s.next-t);
+  $('#ntime').textContent=hm(s.next,p.tz);cur={next:s.next,k:kerahat(p,t)};sayacYaz();
+  if(sadeMi()){
+    $('#nname').textContent=(s.tomorrow?'Yarın imsak':NAMES[s.i])+' vaktine';
+    $('#yG').textContent=fmt(t,p.tz,{day:'numeric'});$('#yA').textContent=fmt(t,p.tz,{month:'long'});$('#yH').textContent=fmt(t,p.tz,{weekday:'long'});$('#yHic').textContent=hijri(t,p.tz);
+    $('.vk').classList.toggle('yar',s.tomorrow);if($('#wbody').parentNode.id!=='hv')$('#hvT').after($('#wbody'));hvYaz(w);
+  }else if($('#wbody').parentNode.id==='hv'){$('#hv').close();$('.iki').after($('#wbody'))}
   $('#date').textContent=fmt(+t+(s.tomorrow?864e5:0),p.tz,{day:'numeric',month:'long',weekday:'long'});
   $('#pt').textContent=(s.tomorrow?'Yarın':'Bugün')+' (yaklaşık)';
-  $('#rows').innerHTML=NAMES.map((n,i)=>`<li class="${i===s.i?'v':!s.tomorrow&&i<s.i?'past':''}" ${i===s.i?'aria-current="true"':''}><span>${n}</span><b>${hm(s.show[i],p.tz)}</b></li>`).join('');
+  const zc=canPush&&pf().on?pf().k:null;$('#rows').innerHTML=NAMES.map((n,i)=>`<li class="${i===s.i?'v':!s.tomorrow&&i<s.i?'past':''}" ${i===s.i?'aria-current="true"':''}>${cz(VK[i])}<span>${n}</span><b>${hm(s.show[i],p.tz)}</b>${zc?`<button class="zl" data-i="${i}" aria-pressed="${!!zc[i]}" aria-label="${n} bildirimi">${cz(ZIL+(zc[i]?'':'<path d="M4 4l16 16"/>'))}</button>`:''}</li>`).join('');
   $('#curve').innerHTML=drawCurve(s,t);
-  renderWx(w,p,s,t);skySet(s,t,w);fit();
+  renderWx(w,p,s,t);skySet(s,t,w);if(typeof drawView==='function'){if(view!=='vakit'&&view!=='zikir')drawView();else fit()}else fit();
+}
+// Ankara gecesi: fotoğraf alta oturur, minareler kutuların altında açık kalır.
+let ayKey='';
+function fotoYer(){
+  if(st.gor!=='ankara'||!$('.iki').offsetHeight&&!$('.vk').offsetHeight)return;
+  const W=innerWidth,H=innerHeight,alt=$('.vk').getBoundingClientRect().bottom,h=Math.max(W/.5625,Math.min(H,(H-alt-12)/.346)),f=$('#foto');
+  f.style.height=h+'px';f.style.width=h*.5625+'px';f.style.left=(W-h*.5625)/2+'px';
+  const k=[W,H,Math.floor(now()/36e5)].join();if(k!==ayKey){ayKey=k;gokCiz(W,H)}
+}
+function gokCiz(W,H){
+  const c=$('#yildiz'),z=Math.min(3,devicePixelRatio||1),x=c.getContext('2d');c.width=W*z;c.height=H*z;x.scale(z,z);
+  let q=7;const r=()=>(q=(q*16807)%2147483647)/2147483647;
+  for(let i=0;i<95;i++){const y=H*.6*Math.pow(r(),1.25),b=r(),R=.35+.75*b*b*b;x.globalAlpha=(.22+.6*b*b)*(1-y/(H*.72));x.fillStyle=r()>.75?'#FFE9CF':'#E3ECFF';x.beginPath();x.arc(r()*W,y,R,0,7);x.fill()}
+  // Ay: bugünkü gerçek evresi
+  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize),u=(((+now()-947182440000)/864e5/29.530588853)%1+1)%1,ph=Math.min(5.75,Math.max(.53,u*2*Math.PI)),lit=(1-Math.cos(ph))/2;
+  const D=Math.round(2.9*rem*z),m=document.createElement('canvas');m.width=m.height=D;const g=m.getContext('2d'),I=g.createImageData(D,D),d=I.data;
+  const hs=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)},ns=(a,b)=>{const i=Math.floor(a),j=Math.floor(b),s=t=>t*t*(3-2*t),f=s(a-i),e=s(b-j);return(hs(i,j)*(1-f)+hs(i+1,j)*f)*(1-e)+(hs(i,j+1)*(1-f)+hs(i+1,j+1)*f)*e},sx=Math.sin(ph),sz=-Math.cos(ph),ca=Math.cos(.38),sa=Math.sin(.38);
+  for(let j=0;j<D;j++)for(let i=0;i<D;i++){
+    const a=(i+.5)/D*2-1,b=(j+.5)/D*2-1,n=a*a+b*b;if(n>1)continue;
+    const X=a*ca+b*sa,Y=b*ca-a*sa,Z=Math.sqrt(1-n),L=X*sx+Z*sz,k=Math.min(1,Math.max(0,(L+.03)*5)),mr=.6*ns(X*2.3+5,Y*2.3+9)+.3*ns(X*5+2,Y*5)+.1*ns(X*13,Y*13),al=1-.42*Math.min(1,Math.max(0,(mr-.42)*4.5)),v=al*(.8+.2*Math.max(0,L)),o=(j*D+i)*4,e=Math.min(1,(1-Math.sqrt(n))*D/2/1.1);
+    d[o]=252*v;d[o+1]=243*v;d[o+2]=222*v;d[o+3]=255*e*(.035+.965*k);
+  }
+  g.putImageData(I,0,0);
+  const bs=$('.tb').getBoundingClientRect(),app=$('#app').getBoundingClientRect(),s=2.9*rem,mx=app.right-3.1*rem,my=bs.bottom+1.9*rem;
+  x.globalAlpha=1;const gl=x.createRadialGradient(mx,my,s*.4,mx,my,s*2.3);gl.addColorStop(0,`rgba(214,224,255,${.2*lit})`);gl.addColorStop(1,'rgba(214,224,255,0)');x.fillStyle=gl;x.fillRect(mx-s*3,my-s*3,s*6,s*6);x.drawImage(m,mx-s/2,my-s/2,s,s);
 }
 // Tek ekran: kaydırma yok. Yer artarsa güneş çizgisi de görünür. Çok alçak ekranda kaydırmaya izin var.
 function fit(){
-  const h=document.documentElement,m=$('main'),cs=getComputedStyle(m);
-  h.classList.remove('tall','low');
+  fotoYer();
+  const h=document.documentElement;h.classList.remove('tall','low');
   if(innerHeight<440){h.classList.add('low');return}
-  const rem=parseFloat(getComputedStyle(h).fontSize);
-  if((innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/rem>=50.5)h.classList.add('tall');
+  const el=$('.hero');if(!el.clientHeight)return;
+  const rem=parseFloat(getComputedStyle(h).fontSize),ic=[...el.children].reduce((a,x)=>a+x.offsetHeight,0);
+  if(el.clientHeight-ic>7.4*rem)h.classList.add('tall');
 }
 addEventListener('resize',fit);
+function hvYaz(w){
+  const e=$('#hvOz');if(!w){e.innerHTML='<span>Hava</span>';return}
+  const d=w.d,D=d.daily,c=d.current,s=x=>R(x).slice(0,-1);
+  e.innerHTML=`<span>${icon(wmo(c.weather_code,c.is_day)[0])}${R(c.temperature_2m)}</span>`+[0,1].map(i=>`<span>${icon(wmo(D.weather_code[i],1)[0])}${fmt(D.time[i]*1000,d.timezone,{weekday:'short'})} ${s(D.temperature_2m_min[i])}/${s(D.temperature_2m_max[i])}</span>`).join('');
+}
+$('#hvOz').onclick=()=>$('#hv').showModal();$('#hv').onclick=e=>{if(e.target===$('#hv'))$('#hv').close()};
 let tab=store.get('tab','saat');
 function renderWx(w,p,s,t){
   const el=$('#wbody');el.classList.toggle('em',!w);
@@ -168,6 +224,7 @@ function skyInit(){
 }
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 function skySet(s,t,w){
+  if(sadeMi()){sk=null;$('meta[name=theme-color]').content=st.gor==='ankara'?'#020b19':'#000000';document.documentElement.style.removeProperty('--p');return}
   const up=s.today[1],dn=s.today[4],mid=(t-up)/(dn-up),e=mid>0&&mid<1?Math.sin(Math.PI*mid):-Math.min(1,(t<up?up-t:t-dn)/54e5);
   const day=ss(.02,.5,e),night=ss(-.05,-.75,e),c=w?w.d.current:null,k=c?wmo(c.weather_code,1)[0]:'parcali';
   sk={day,night,dusk:Math.max(0,1-day-night),cov:{gunes:c&&c.weather_code===0?0:.25,parcali:c&&c.weather_code===1?.36:.52,bulut:.95,sis:.8,yagmur:1,kar:.95,firtina:1}[k],wet:k==='yagmur'?(c.weather_code<58?.5:1):k==='firtina'?1:0,snow:k==='kar'?1:0,fog:k==='sis'?1:0,
@@ -183,7 +240,7 @@ function skyDraw(ts,once){
   gl.uniform2f(U.r,W,H);gl.uniform1f(U.t,(ts/1000)%3600+40);for(const k of['day','dusk','night','cov','wet','snow','fog'])gl.uniform1f(U[k],sk[k]);gl.uniform2f(U.sun,...sk.sun);gl.drawArrays(gl.TRIANGLES,0,3);
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-function loop(ts){raf=0;if(document.hidden||still.matches||!gl)return;const gap=sk&&(sk.wet||sk.snow)?30:60;if(ts-lastF>gap){lastF=ts;skyDraw(ts)}raf=requestAnimationFrame(loop)}
+function loop(ts){raf=0;if(document.hidden||still.matches||!gl||sadeMi())return;const gap=sk&&(sk.wet||sk.snow)?30:60;if(ts-lastF>gap){lastF=ts;skyDraw(ts)}raf=requestAnimationFrame(loop)}
 const startSky=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 $('#sky').addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null});
 $('#sky').addEventListener('webglcontextrestored',()=>{skyInit();render();startSky()});
@@ -203,7 +260,7 @@ function locate(manual){
     syncForm();
   },{enableHighAccuracy:false,timeout:15000,maximumAge:6e5});
 }
-function syncForm(){const r=document.querySelector(`input[name=city][value=${st.city}]`);if(r)r.checked=true;$('#big').checked=st.big}
+function syncForm(){const r=document.querySelector(`input[name=city][value=${st.city}]`);if(r)r.checked=true;$(`input[name=gor][value=${st.gor}]`).checked=true;$('#big').checked=st.big}
 let bip=null;
 function installUi(){
   const el=$('#inst'),alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -220,6 +277,7 @@ document.querySelectorAll('input[name=city]').forEach(r=>r.onchange=()=>{
   if(r.value==='konum')return locate(true);
   st.city=r.value;store.set('city',st.city);st.err=false;$('#locmsg').textContent='';render();loadWx();
 });
+document.querySelectorAll('input[name=gor]').forEach(r=>r.onchange=()=>{st.gor=r.value;store.set('gor',st.gor);render();startSky()});
 $('#big').onchange=e=>{st.big=e.target.checked;store.set('big',st.big);render()};
 
 // Bildirimler: telefona 60 günlük bildirim saatleri hesaplanır, sunucuya yalnız bu saatler gider.
@@ -281,12 +339,14 @@ function pushUi(msg){
   $('#pk').innerHTML=NAMES.map((n,i)=>`<label><input type="checkbox" value="${i}" ${c.k[i]?'checked':''}><span>${n}</span></label>`).join('');
 }
 const pushSave=o=>{store.set('push',{...pf(),...o});sync().then(()=>{$('#pmsg').textContent='Kaydedildi.'},()=>{$('#pmsg').textContent='Kaydedilemedi. İnternet gelince kendiliğinden gönderilir.'})};
+$('#rows').onclick=e=>{const b=e.target.closest('.zl');if(!b)return;const k=pf().k,i=+b.dataset.i;k[i]=k[i]?0:1;pushSave({k});render();$(`.zl[data-i="${i}"]`)?.focus({preventScroll:true})};
+$('#set').addEventListener('close',()=>render());
 $('#pon').onclick=pushOn;$('#poff').onclick=pushOff;$('#ptest').onclick=pushTest;
 $('#pk').onchange=e=>{const k=pf().k;k[+e.target.value]=e.target.checked?1:0;pushSave({k})};
 $('#pre').onchange=e=>pushSave({pre:+e.target.value});
 
 let last='';
-const tick=()=>{const m=Math.floor(now()/6e4);if(m!==last){last=m;render();loadWx();sync().catch(()=>{})}};
+const tick=()=>{const m=Math.floor(now()/6e4);if(!document.hidden)sayacYaz();if(m!==last){last=m;render();loadWx();sync().catch(()=>{})}};
 setInterval(tick,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){startSky();last='';tick();if(st.city==='konum')locate(false)}});
 addEventListener('online',()=>loadWx(true));
