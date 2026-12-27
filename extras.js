@@ -144,7 +144,7 @@ function kbCiz(r){
   $('#kbUc').setAttribute('transform',`rotate(${(q+r).toFixed(2)} 195 253)`);$('#kbKabe').setAttribute('transform',`translate(${n(q,88).map(x=>x.toFixed(1)).join(' ')})`);
 }
 function kbDon(){ // kadranı yumuşak döndürür
-  pus.raf=0;const f=pus.rot-pus.gor;pus.gor=still.matches||Math.abs(f)<.1?pus.rot:pus.gor+f*.22;kbCiz(pus.gor);
+  pus.raf=0;const f=pus.rot-pus.gor;pus.gor=matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(f)<.1?pus.rot:pus.gor+f*.22;kbCiz(pus.gor);
   if(pus.gor!==pus.rot)pus.raf=requestAnimationFrame(kbDon);
 }
 function kbDurum(k,y){if($('#kbYon').textContent!==y)$('#kbYon').textContent=y;$('#kbYaz').textContent=y;$('#kbOk').setAttribute('d',OK[k])}
@@ -199,8 +199,8 @@ let ipKod=null;
 $('#ipAc').onclick=()=>{$('#set').close();$('#ipMsg').textContent='';$('#ip').showModal();if(!ipKod)fetch('iphone/vakit.js').then(r=>r.ok?r.text():Promise.reject()).then(x=>ipKod=x).catch(()=>{$('#ipMsg').textContent='Kod indirilemedi. İnternetinizi kontrol edin.'})};
 $('#ipKop').onclick=async()=>{
   if(!ipKod){$('#ipMsg').textContent='Kod indiriliyor, bir saniye sonra tekrar dokunun.';return}
-  const p=place(),x=ipKod.replace(/^const YER = .*$/m,`const YER = ${JSON.stringify({ad:p.name,lat:+p.lat.toFixed(3),lon:+p.lon.toFixed(3),sade:sadeMi(),foto:st.gor==='ankara'})};`);
+  const p=place(),x=ipKod.replace(/^const YER = .*$/m,`const YER = ${JSON.stringify({ad:p.name,lat:+p.lat.toFixed(3),lon:+p.lon.toFixed(3),sade:true,foto:true})};`);
   try{await navigator.clipboard.writeText(x);$('#ipMsg').textContent=`Kod kopyalandı (${p.name}).`}catch{$('#ipMsg').textContent='Kopyalanamadı, tekrar deneyin.'}
 };
-if(window.PREVIEW||!/iPhone|iPad/.test(navigator.userAgent)&&!location.hash.includes('iphone'))$('#ipAc').hidden=true;
+$('#ipBu').hidden=/iPhone|iPad/.test(navigator.userAgent);if(window.PREVIEW)$('#ipS').hidden=true;
 navigator.storage?.persist?.().catch(()=>{});

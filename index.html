@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="sade foto ev">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vakit Takvimi</title>
 <meta name="description" content="Namaz vakitleri ve hava durumu">
-<meta name="theme-color" content="#2f6fb8">
+<meta name="theme-color" content="#020b19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,11 +13,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="as/icon-192.png">
 <link rel="apple-touch-icon" href="as/icon-180.png">
-<script>try{var g=localStorage.getItem("vt.gor");if(g&&g!=='"gok"')document.documentElement.className="sade ev"+(g==='"ankara"'?" foto":"")}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
 <div id="gece" aria-hidden="true"><div id="foto"></div><canvas id="yildiz"></canvas></div>
 <div id="app">
 <main id="v-vakit" class="view">
@@ -34,7 +32,6 @@
     <div id="curve" aria-hidden="true"></div><ol id="rows"></ol>
   </section>
   <aside id="yan"><div class="ky gun"><b id="yG"></b><span id="yA"></span><em id="yH"></em></div><div class="ky" id="yHic"></div><div class="ky" id="yKr"><span></span><b></b></div></aside></div>
-  <section class="pn wx" id="wbody" aria-label="Hava durumu"></section>
 </main>
 <main id="v-takvim" class="view" hidden>
   <h1 class="bh">Takvim</h1><div class="tabs" id="tkSeg"></div>
@@ -81,11 +78,6 @@
     <label><input type="radio" name="city" value="konum"><span>Bulunduğum yer</span></label>
   </fieldset>
   <p id="locmsg" class="msg" role="status"></p>
-  <fieldset><legend>Görünüm</legend>
-    <label><input type="radio" name="gor" value="gok"><span>Gökyüzü</span></label>
-    <label><input type="radio" name="gor" value="sade"><span>Sade, siyah</span></label>
-    <label><input type="radio" name="gor" value="ankara"><span>Sade, Ankara gecesi</span></label>
-  </fieldset>
   <label class="tg"><input type="checkbox" id="big"><span>Yazılar daha büyük olsun</span></label>
   <section id="push" hidden>
     <h3>Bildirimler</h3>
@@ -98,8 +90,10 @@
       <button type="button" class="btn o" id="poff">Bildirimleri kapat</button>
     </div>
   </section>
-  <section><h3>Diğer</h3>
-    <button type="button" class="btn s" id="ipAc">iPhone sayacı ve bildirim sesi</button>
+  <section id="ipS"><h3>iPhone kilit ekranı</h3><p class="note kisa">Kilit ekranında geri sayım, ana ekranda widget ve kendi seçtiğiniz bildirim sesi. Ücretsiz Scriptable uygulamasıyla çalışır.</p>
+    <button type="button" class="btn s" id="ipAc">Scriptable kurulumunu göster</button>
+  </section>
+  <section><h3>Yedek</h3>
     <button type="button" class="btn s" id="yedekAl">Kaza ve zikir yedeğini kopyala</button>
     <button type="button" class="btn s" id="yedekYukle">Yedekten yükle</button><p id="yMsg" class="msg" role="status"></p>
   </section>
@@ -107,12 +101,17 @@
   <p class="note">Kerahat: güneş doğduktan sonra 45, öğleden önce 10, akşamdan önce 45 dakika olarak alınır. Vakitler Diyanet yöntemiyle hesaplanır, Diyanet takviminden birkaç dakika farklı olabilir. İftar ve imsakta Diyanet takvimini esas alın.</p>
   <form method="dialog"><button class="btn">Tamam</button></form>
 </dialog>
-<dialog id="hv" aria-labelledby="hvT"><h2 id="hvT">Hava durumu</h2><form method="dialog"><button class="btn">Kapat</button></form></dialog>
+<dialog id="hv" aria-labelledby="hvT"><h2 id="hvT">Hava durumu</h2><section class="pn wx" id="wbody" aria-label="Hava durumu"></section><form method="dialog"><button class="btn">Kapat</button></form></dialog>
 <dialog id="ask" aria-labelledby="askT"><form method="dialog"><h2 id="askT"></h2><p id="askP" class="note"></p><input id="askIn" class="gir" autocomplete="off" enterkeyhint="done"><button class="btn" id="askOk" value="ok"></button><button class="btn o" value="" formnovalidate>Vazgeç</button></form></dialog>
-<dialog id="ip" aria-labelledby="ipT"><h2 id="ipT">Kilit ekranında sayaç</h2>
-  <p class="note">iPhone, web uygulamalarına kilit ekranı sayacı ve özel ses izni vermiyor. Ücretsiz Scriptable uygulaması bu işi yapıyor. Kurulum bir kez yapılır.</p>
-  <ol class="adim"><li>App Store’dan <a href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener">Scriptable</a>’ı indirin.</li><li>Önce burada şehrinizi ve görünümü seçin, sonra kodu kopyalayın.<button type="button" class="btn s" id="ipKop">Kodu kopyala</button></li><li>Scriptable’da sağ üstteki + düğmesine basın, kodu yapıştırın. Üstteki ada dokunup Vakit yazın.</li><li>Sağ alttaki oynat düğmesine basın, “Bildirimleri aç ve ses seç”e dokunun, izin verin.</li><li>Kilit ekranına uzun basıp Özelleştir’e dokunun, Scriptable widget’ını ekleyin. Widget’a dokunup Script olarak Vakit’i seçin.</li><li>Ana ekrana da aynı şekilde Scriptable widget’ı ekleyebilirsiniz.</li><li>Bu uygulamadaki bildirimleri kapatın, yoksa çift gelir.</li></ol>
-  <p id="ipMsg" class="msg" role="status"></p><form method="dialog"><button class="btn">Kapat</button></form></dialog>
+<dialog id="ip" aria-labelledby="ipT"><h2 id="ipT">Scriptable kurulumu</h2>
+  <p class="note">iPhone, web uygulamalarına kilit ekranı sayacı ve özel ses izni vermiyor. Bu işi ücretsiz Scriptable yapıyor. Bir kez kurulur, 10 dakika sürer.</p><p id="ipBu" class="msg">Bu adımları iPhone’dan yapın.</p>
+  <h3>1. Kodu alın</h3><ol class="adim"><li>App Store’dan <a href="https://apps.apple.com/app/id1405459188" target="_blank" rel="noopener">Scriptable</a>’ı indirin.</li><li>Ayarlar’da şehrinizin seçili olduğuna bakın.</li><li>Kodu kopyalayın.<button type="button" class="btn" id="ipKop">Kodu kopyala</button><p id="ipMsg" class="msg" role="status"></p></li></ol>
+  <h3>2. Yapıştırın</h3><ol class="adim"><li>Scriptable’da sağ üstteki + düğmesine basın.</li><li>Boş sayfaya basılı tutup Yapıştır deyin.</li><li>Üstteki ada dokunup Vakit yazın.</li></ol>
+  <h3>3. Sesi seçin</h3><ol class="adim"><li>Sağ alttaki oynat düğmesine basın.</li><li>“Bildirimleri aç ve ses seç”e dokunun, izin verin.</li><li>Sesleri dinleyin, beğenince “Bunu kullan”a dokunun.</li></ol>
+  <h3>4. Kilit ekranına ekleyin</h3><ol class="adim"><li>Kilit ekranına basılı tutun, Özelleştir’e, sonra Kilit Ekranı’na dokunun.</li><li>Saatin altındaki alana dokunun, Scriptable’ın dikdörtgen olanını ekleyin.</li><li>Eklenen kutuya dokunun, Script olarak Vakit’i seçin.</li></ol>
+  <h3>5. Ana ekrana ekleyin</h3><ol class="adim"><li>Boş yere basılı tutun, Düzenle’den widget ekleyin.</li><li>Scriptable’ın orta boyunu seçin.</li><li>Widget’a basılı tutup düzenleyin, Script olarak Vakit’i seçin.</li></ol>
+  <p class="note">Bu uygulamanın kendi bildirimlerini kapatın, yoksa çift gelir. Telefon sessizdeyken ses çıkmaz. Şehri değiştirirseniz kodu yeniden kopyalayın.</p>
+  <form method="dialog"><button class="btn">Kapat</button></form></dialog>
 <script src="adhan.js"></script>
 <script src="app.js"></script>
 <script src="extras.js"></script>

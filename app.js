@@ -5,8 +5,7 @@ const KEYS=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
 const NAMES=['İmsak','Güneş','Öğle','İkindi','Akşam','Yatsı'];
 const HIJRI=['Muharrem','Safer','Rebiülevvel','Rebiülahir','Cemaziyelevvel','Cemaziyelahir','Recep','Şaban','Ramazan','Şevval','Zilkade','Zilhicce'];
 const store={get(k,d){try{const v=localStorage.getItem('vt.'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('vt.'+k,JSON.stringify(v))}catch{}}};
-const st={city:store.get('city','bursa'),loc:store.get('loc',null),gor:store.get('gor','gok'),big:store.get('big',false),wx:store.get('wx',null),err:false};
-const sadeMi=()=>st.gor!=='gok';
+const st={city:store.get('city','bursa'),loc:store.get('loc',null),big:store.get('big',false),wx:store.get('wx',null),err:false};
 const SUN='<g stroke="#FFCB3D" stroke-width="2.200" stroke-linecap="round"><path d="M16 3.500v3M16 25.500v3M3.500 16h3M25.500 16h3M7.200 7.200l2.100 2.100M22.700 22.700l2.100 2.100M24.800 7.200l-2.100 2.100M9.300 22.700l-2.100 2.100"/></g><circle cx="16" cy="16" r="6" fill="#FFCB3D"/>';
 const CL=(y,c)=>`<path transform="translate(0 ${y})" d="M9.500 24h14a5.500 5.500 0 0 0 .9-10.900 7.800 7.800 0 0 0-15-.9A6 6 0 0 0 9.500 24z" fill="${c||'#fff'}"/>`;
 const MOON='<path d="M20.500 5a11 11 0 1 0 7 15.500A9.500 9.500 0 0 1 20.500 5z" fill="#FFE3A1"/>';
@@ -51,7 +50,7 @@ function kerahat(p,t){
   return on?{on:true,at:on[1]}:{on:false,at:w.find(([a])=>a>t)[0]};
 }
 let cur=null;
-function sayacYaz(){if(!cur)return;const t=now(),k=cur.k;$('#nleft').textContent=geriSay(cur.next-t)+' kaldı';$('#krh').textContent=k.on?`Kerahat vakti, bitmesine ${geriSay(k.at-t)}`:`Kerahate ${geriSay(k.at-t)}`;$('#krh').classList.toggle('on',k.on);if(sadeMi())sadeSay(t,k)}
+function sayacYaz(){if(!cur)return;const t=now(),k=cur.k;$('#nleft').textContent=geriSay(cur.next-t)+' kaldı';$('#krh').textContent=k.on?`Kerahat vakti, bitmesine ${geriSay(k.at-t)}`:`Kerahate ${geriSay(k.at-t)}`;$('#krh').classList.toggle('on',k.on);sadeSay(t,k)}
 // Sade ana ekran: büyük sayaç. Son bir saatte dakika ve saniyeye döner.
 const saDk=ms=>{const m=Math.max(0,Math.floor(ms/6e4)),h=Math.floor(m/60);return(h?h+' sa ':'')+m%60+' dk'};
 function sadeSay(t,k){
@@ -115,24 +114,22 @@ function drawCurve(s,t){
 
 function render(){
   const t=now(),p=place(),s=state(p,t),w=curWx();
-  document.documentElement.classList.toggle('n',s.night);document.documentElement.classList.toggle('big',st.big);document.documentElement.classList.toggle('sade',sadeMi());document.documentElement.classList.toggle('foto',st.gor==='ankara');
+  document.documentElement.classList.toggle('n',s.night);document.documentElement.classList.toggle('big',st.big);
   $('#city').textContent=p.name;$('#hij').textContent=hijri(t,p.tz);$('#nname').textContent=(s.tomorrow?'Yarın ':'')+(s.tomorrow?'imsak':NAMES[s.i]);
   $('#ntime').textContent=hm(s.next,p.tz);cur={next:s.next,k:kerahat(p,t)};sayacYaz();
-  if(sadeMi()){
-    $('#nname').textContent=(s.tomorrow?'Yarın imsak':NAMES[s.i])+' vaktine';
-    $('#yG').textContent=fmt(t,p.tz,{day:'numeric'});$('#yA').textContent=fmt(t,p.tz,{month:'long'});$('#yH').textContent=fmt(t,p.tz,{weekday:'long'});$('#yHic').textContent=hijri(t,p.tz);
-    $('.vk').classList.toggle('yar',s.tomorrow);if($('#wbody').parentNode.id!=='hv')$('#hvT').after($('#wbody'));hvYaz(w);
-  }else if($('#wbody').parentNode.id==='hv'){$('#hv').close();$('.iki').after($('#wbody'))}
+  $('#nname').textContent=(s.tomorrow?'Yarın imsak':NAMES[s.i])+' vaktine';
+  $('#yG').textContent=fmt(t,p.tz,{day:'numeric'});$('#yA').textContent=fmt(t,p.tz,{month:'long'});$('#yH').textContent=fmt(t,p.tz,{weekday:'long'});$('#yHic').textContent=hijri(t,p.tz);
+  $('.vk').classList.toggle('yar',s.tomorrow);hvYaz(w);
   $('#date').textContent=fmt(+t+(s.tomorrow?864e5:0),p.tz,{day:'numeric',month:'long',weekday:'long'});
   $('#pt').textContent=(s.tomorrow?'Yarın':'Bugün')+' (yaklaşık)';
   const zc=canPush&&pf().on?pf().k:null;$('#rows').innerHTML=NAMES.map((n,i)=>`<li class="${i===s.i?'v':!s.tomorrow&&i<s.i?'past':''}" ${i===s.i?'aria-current="true"':''}>${cz(VK[i])}<span>${n}</span><b>${hm(s.show[i],p.tz)}</b>${zc?`<button class="zl" data-i="${i}" aria-pressed="${!!zc[i]}" aria-label="${n} bildirimi">${cz(ZIL+(zc[i]?'':'<path d="M4 4l16 16"/>'))}</button>`:''}</li>`).join('');
   $('#curve').innerHTML=drawCurve(s,t);
-  renderWx(w,p,s,t);skySet(s,t,w);if(typeof drawView==='function'){if(view!=='vakit'&&view!=='zikir')drawView();else fit()}else fit();
+  renderWx(w,p,s,t);if(typeof drawView==='function'){if(view!=='vakit'&&view!=='zikir')drawView();else fit()}else fit();
 }
 // Ankara gecesi: fotoğraf alta oturur, minareler kutuların altında açık kalır.
 let ayKey='';
 function fotoYer(){
-  if(st.gor!=='ankara'||!$('.iki').offsetHeight&&!$('.vk').offsetHeight)return;
+  if(!$('.iki').offsetHeight&&!$('.vk').offsetHeight)return;
   const W=innerWidth,H=innerHeight,alt=$('.vk').getBoundingClientRect().bottom,h=Math.max(W/.5625,Math.min(H,(H-alt-12)/.346)),f=$('#foto');
   f.style.height=h+'px';f.style.width=h*.5625+'px';f.style.left=(W-h*.5625)/2+'px';
   const k=[W,H,Math.floor(now()/36e5)].join();if(k!==ayKey){ayKey=k;gokCiz(W,H)}
@@ -191,61 +188,6 @@ function renderWx(w,p,s,t){
   el.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;store.set('tab',tab);render();$(`.tabs [data-t=${tab}]`).focus({preventScroll:true})});
 }
 
-// Gökyüzü: saate ve havaya göre çizilen canlı arka plan (WebGL, yoksa düz renk).
-const FRAG=`precision highp float;uniform vec2 r;uniform float t,day,dusk,night,cov,wet,snow,fog;uniform vec2 sun;
-float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
-void main(){vec2 u=gl_FragCoord.xy/r;float as=r.y/r.x;vec2 q=vec2(u.x,(1.-u.y)*as);float y=u.y;
-vec3 D=mix(vec3(.47,.70,.92),vec3(.13,.37,.72),smoothstep(.0,1.,y)),N=mix(vec3(.13,.21,.42),vec3(.02,.04,.12),smoothstep(0.,1.,y)),
-K=mix(vec3(.93,.55,.38),vec3(.55,.36,.55),smoothstep(0.,.42,y));K=mix(K,vec3(.12,.17,.42),smoothstep(.3,1.,y));
-vec3 c=D*day+K*dusk+N*night;float g=smoothstep(.55,1.,cov);vec3 G=mix(vec3(.50,.57,.65),vec3(.27,.34,.44),y)*(day+.62*dusk+.23*night);c=mix(c,G,g*(.78+.15*wet));
-vec2 sp=vec2(sun.x,sun.y*as);float ds=length(q-sp);vec3 sc=mix(vec3(1.,.95,.82),vec3(1.,.62,.32),dusk);
-float cl=1.-g;c+=sc*(day+dusk)*cl*(.55*exp(-ds*5.5)+.9*exp(-ds*ds*190.)+.16*exp(-ds*1.7));
-vec2 mp=q-vec2(.79,.20);float md=length(mp);float mo=smoothstep(.052,.049,md);float mm=mo*(.86+.14*fb(q*28.));c+=night*cl*vec3(.75,.82,1.)*.22*exp(-md*7.);c=mix(c,vec3(.93,.94,.98)*mm,mo*night*cl);
-vec2 sg=q*46.;vec2 si=floor(sg);float sr=h(si);vec2 so=fract(sg)-vec2(h(si+7.),h(si+3.))*.8-.1;c+=night*cl*(1.-mo)*step(.90,sr)*smoothstep(.09,.0,length(so))*(.45+.55*sin(t*.9+sr*90.))*smoothstep(.1,.6,y);
-vec2 p=vec2(q.x*2.1,q.y*3.3)+vec2(t*.012,0.);float w=fb(p*.8+t*.004);float f=fb(p+w*1.1);float th=mix(.78,.30,cov);float m=smoothstep(th,th+.24,f)*step(.04,cov);
-float band=mix(smoothstep(.30,.72,y),smoothstep(-.35,.6,y),g);m*=band;
-float f2=fb(p+w*1.1+(sp-q)*vec2(.10,.16)+vec2(0.,-.06));float li=clamp(.62+(f-f2)*3.4,0.,1.)*mix(1.,.72,smoothstep(th+.15,th+.5,f));
-vec3 A=vec3(.98,.98,1.)*day+vec3(1.,.70,.58)*dusk+vec3(.30,.36,.52)*night,B=vec3(.50,.59,.71)*day+vec3(.36,.29,.45)*dusk+vec3(.07,.10,.21)*night;A=mix(A,A*.72,g);B=mix(B,B*.68,g+wet*.2);
-c=mix(c,mix(B,A,li),m*.93);
-c=mix(c,vec3(.66,.71,.77)*(day+.7*dusk+.3*night),fog*(.35+.5*fb(vec2(q.x*1.2+t*.02,q.y*3.))));
-if(wet>.01){for(int i=0;i<3;i++){float k=float(i);vec2 z=vec2(q.x*(30.+k*16.)+q.y*3.,q.y*(2.6+k)-0.);z.y-=t*(3.2-k*.5);vec2 id=floor(z);z.y+=h(vec2(id.x,k))*7.;id=floor(z);vec2 l=fract(z);c+=wet*(.13-.03*k)*step(.62,h(id+k))*smoothstep(.12,0.,abs(l.x-.5))*smoothstep(0.,.5,l.y)*smoothstep(1.,.7,l.y);}}
-if(snow>.01){for(int i=0;i<4;i++){float k=float(i);vec2 z=q*(9.+k*6.);z.y-=t*(.9-k*.12);z.x+=sin(t*.5+z.y*.6+k)*.35;vec2 id=floor(z);vec2 l=fract(z)-.5-(vec2(h(id),h(id+9.))-.5)*.7;c+=snow*(.46-.08*k)*step(.45,h(id+k*3.))*smoothstep(.13,.03,length(l));}}
-c*=mix(.84,.74,smoothstep(.35,.95,y))+.16*night;c+=(h(gl_FragCoord.xy+fract(t))-.5)/120.;gl_FragColor=vec4(c,1.);}`;
-let gl,U,sk=null,raf=0,lastF=0;
-function skyInit(){
-  const cv=$('#sky');gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl)return;
-  const sh=(k,x)=>{const o=gl.createShader(k);gl.shaderSource(o,x);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
-  try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-    U={};for(const k of['r','t','day','dusk','night','cov','wet','snow','fog','sun'])U[k]=gl.getUniformLocation(pr,k);
-  }catch(e){console.warn(e);gl=null}
-}
-const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
-function skySet(s,t,w){
-  if(sadeMi()){sk=null;$('meta[name=theme-color]').content=st.gor==='ankara'?'#020b19':'#000000';document.documentElement.style.removeProperty('--p');return}
-  const up=s.today[1],dn=s.today[4],mid=(t-up)/(dn-up),e=mid>0&&mid<1?Math.sin(Math.PI*mid):-Math.min(1,(t<up?up-t:t-dn)/54e5);
-  const day=ss(.02,.5,e),night=ss(-.05,-.75,e),c=w?w.d.current:null,k=c?wmo(c.weather_code,1)[0]:'parcali';
-  sk={day,night,dusk:Math.max(0,1-day-night),cov:{gunes:c&&c.weather_code===0?0:.25,parcali:c&&c.weather_code===1?.36:.52,bulut:.95,sis:.8,yagmur:1,kar:.95,firtina:1}[k],wet:k==='yagmur'?(c.weather_code<58?.5:1):k==='firtina'?1:0,snow:k==='kar'?1:0,fog:k==='sis'?1:0,
-    sun:[.12+.76*Math.min(1,Math.max(0,mid)),.44-.43*Math.sqrt(Math.max(0,e))]};
-  const gr=ss(.55,1,sk.cov),mix=(a,b,u)=>a.map((x,i)=>x+(b[i]-x)*u),top=mix(mix([33,94,184].map(x=>x*day),[0,0,0],0).map((x,i)=>x+[31,43,107][i]*sk.dusk+[5,10,31][i]*night),[69,87,112].map(x=>x*(day+.62*sk.dusk+.23*night)),gr*.8).map(Math.round);
-  $('meta[name=theme-color]').content=`rgb(${top})`;
-  document.documentElement.style.setProperty('--p',gr>.5?`rgba(${night>.5?'16,24,44':'34,48,70'},.72)`:night>.5?'rgba(16,30,68,.72)':sk.dusk>.5?'rgba(36,34,78,.7)':'rgba(13,54,112,.7)');
-  skyDraw(performance.now(),true);
-}
-function skyDraw(ts,once){
-  if(!gl||!sk)return;const cv=$('#sky'),z=.75*Math.min(1.5,devicePixelRatio||1),W=Math.round(cv.clientWidth*z*.8),H=Math.round(cv.clientHeight*z*.8);
-  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}
-  gl.uniform2f(U.r,W,H);gl.uniform1f(U.t,(ts/1000)%3600+40);for(const k of['day','dusk','night','cov','wet','snow','fog'])gl.uniform1f(U[k],sk[k]);gl.uniform2f(U.sun,...sk.sun);gl.drawArrays(gl.TRIANGLES,0,3);
-}
-const still=matchMedia('(prefers-reduced-motion:reduce)');
-function loop(ts){raf=0;if(document.hidden||still.matches||!gl||sadeMi())return;const gap=sk&&(sk.wet||sk.snow)?30:60;if(ts-lastF>gap){lastF=ts;skyDraw(ts)}raf=requestAnimationFrame(loop)}
-const startSky=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-$('#sky').addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null});
-$('#sky').addEventListener('webglcontextrestored',()=>{skyInit();render();startSky()});
-skyInit();
-
 function locate(manual){
   const msg=$('#locmsg');
   if(!navigator.geolocation){if(manual)msg.textContent='Bu telefonda konum alınamıyor. Bursa ya da Ankara seçin.';return}
@@ -260,7 +202,7 @@ function locate(manual){
     syncForm();
   },{enableHighAccuracy:false,timeout:15000,maximumAge:6e5});
 }
-function syncForm(){const r=document.querySelector(`input[name=city][value=${st.city}]`);if(r)r.checked=true;$(`input[name=gor][value=${st.gor}]`).checked=true;$('#big').checked=st.big}
+function syncForm(){const r=document.querySelector(`input[name=city][value=${st.city}]`);if(r)r.checked=true;$('#big').checked=st.big}
 let bip=null;
 function installUi(){
   const el=$('#inst'),alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -275,9 +217,8 @@ $('#openSet').onclick=()=>{$('#locmsg').textContent='';syncForm();pushUi('');ins
 $('#set').onclick=e=>{if(e.target===$('#set'))$('#set').close()};
 document.querySelectorAll('input[name=city]').forEach(r=>r.onchange=()=>{
   if(r.value==='konum')return locate(true);
-  st.city=r.value;store.set('city',st.city);st.err=false;$('#locmsg').textContent='';render();loadWx();
+  st.city=r.value;store.set('city',st.city);syncForm();st.err=false;$('#locmsg').textContent='';render();loadWx();
 });
-document.querySelectorAll('input[name=gor]').forEach(r=>r.onchange=()=>{st.gor=r.value;store.set('gor',st.gor);render();startSky()});
 $('#big').onchange=e=>{st.big=e.target.checked;store.set('big',st.big);render()};
 
 // Bildirimler: telefona 60 günlük bildirim saatleri hesaplanır, sunucuya yalnız bu saatler gider.
@@ -348,7 +289,7 @@ $('#pre').onchange=e=>pushSave({pre:+e.target.value});
 let last='';
 const tick=()=>{const m=Math.floor(now()/6e4);if(!document.hidden)sayacYaz();if(m!==last){last=m;render();loadWx();sync().catch(()=>{})}};
 setInterval(tick,1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){startSky();last='';tick();if(st.city==='konum')locate(false)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){last='';tick();if(st.city==='konum')locate(false)}});
 addEventListener('online',()=>loadWx(true));
-render();startSky();loadWx();if(st.city==='konum')locate(false);
+render();loadWx();if(st.city==='konum')locate(false);
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!window.PREVIEW)navigator.serviceWorker.register('sw.js');

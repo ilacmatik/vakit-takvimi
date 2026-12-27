@@ -8,5 +8,5 @@ Aile için namaz vakitleri ve hava durumu uygulaması (PWA).
 - Bildirim açılırsa sunucuya (`sunucu/worker.js`, Cloudflare Workers) yalnızca bildirim adresi, şehir adı ve bildirim saatleri gider. Koordinat gönderilmez.
 - Bölümler: vakitler ve kerahat sayacı, imsakiye, dini günler (Diyanet 2027 takvimi), tesbih ve zikirmatik, kıble pusulası, kaza takibi. Zikir ve kaza kayıtları yalnızca cihazda tutulur.
 - Kerahat: güneş doğduktan sonra 45, öğleden önce 10, akşamdan önce 45 dakika.
-- Görünümler: Gökyüzü, Sade siyah, Sade Ankara gecesi.
+- Görünüm: Ankara gecesi fotoğrafı, gerçek evresinde ay.
 - `iphone/vakit.js`: iPhone'daki ücretsiz Scriptable uygulaması için kilit ekranı ve ana ekran widget'ı, ayrı sesli yerel bildirimler.
