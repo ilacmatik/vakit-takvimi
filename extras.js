@@ -1,6 +1,6 @@
 'use strict';
 // Kerahat, imsakiye, dini günler, tesbih, zikirmatik, kıble ve kaza.
-const VIEWS=['vakit','takvim','zikir','kible','kaza'];
+const VIEWS=['vakit','takvim','zikir','bahce','kible','kaza'];
 let view='vakit';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=n=>Number(n).toLocaleString('tr-TR');
@@ -21,11 +21,11 @@ function ask({title,text='',value=null,type='text',ok='Tamam',max=40}){
 function go(v){
   if(!VIEWS.includes(v))v='vakit';
   if(view==='kible'&&v!=='kible')compassOff();
-  view=v;document.documentElement.classList.toggle('ev',v==='vakit');VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});
+  view=v;document.documentElement.classList.toggle('ev',v==='vakit');document.documentElement.classList.toggle('bc',v==='bahce');if(v==='bahce'){bGun=null;bYeni=false;bSon=0}VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});
   document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   drawView();
 }
-function drawView(){({takvim:drawTakvim,zikir:drawZikir,kible:drawKible,kaza:drawKaza}[view]||fit)()}
+function drawView(){({takvim:drawTakvim,zikir:drawZikir,bahce:drawBahce,kible:drawKible,kaza:drawKaza}[view]||fit)()}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{go(b.dataset.v);if(view==='kible'&&!pus.on)compassOn()});
 const seg=(el,items,cur,cb)=>{el.innerHTML=items.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>cb(b.dataset.k))};
 
@@ -94,7 +94,7 @@ function drawZikir(){
 }
 const setN=n=>{if(zs.tab==='tesbih')zs.tes=n;else curZ().n=n;zSave();drawZikir()};
 function cek(){
-  if(zs.tab!=='tesbih'&&!zAc)return;geri=null;const tes=zs.tab==='tesbih',n=(tes?zs.tes:curZ().n)+1;setN(n);
+  if(zs.tab!=='tesbih'&&!zAc)return;geri=null;const tes=zs.tab==='tesbih',n=(tes?zs.tes:curZ().n)+1;setN(n);bZikir();
   if(tes&&n%33===0){navigator.vibrate?.(n%99===0?[70,90,70]:70);const s=$('#sayac');s.classList.remove('vur');void s.offsetWidth;s.classList.add('vur')}
 }
 $('#sayac').addEventListener('click',e=>{if(e.target.id!=='titreIn')cek()});
@@ -179,16 +179,68 @@ function compassOff(){clearTimeout(pus.to);cancelAnimationFrame(pus.raf);removeE
 $('#kbBas').onclick=compassOn;
 
 // ---------- Yedek
+// ---- Bahçem: beş vakit beş adım, her gün bir gül. Kayıt yalnız bu telefonda.
+const bh=Object.assign({g:{},z:{},k:{}},store.get('bahce',null)||{}); // g: kılınan vakitler (bit), z: o günkü zikir, k: kazaya eklenen vakitler (bit)
+const BV=[[0,'Sabah','sabah'],[2,'Öğle','ogle'],[3,'İkindi','ikindi'],[4,'Akşam','aksam'],[5,'Yatsı','yatsi']],RENK=['pembe','kirmizi','sari','beyaz'],RAD=['pembe','kırmızı','sarı','beyaz'];
+let bGun=null,bYeni=false,bSon=0; // bSon: büyüme canlandırmasının biteceği an
+const bBit=n=>{let c=0;for(;n;n>>=1)c+=n&1;return c};
+const bDayNo=t=>{const p=place(),q=new Date(+t).toLocaleDateString('en-CA',{timeZone:p.tz}).split('-').map(Number);return Date.UTC(q[0],q[1]-1,q[2])/864e5};
+const bBugun=t=>{const d=bDayNo(t);return t<times(place(),0,t)[0]?d-1:d}; // imsaktan önce hâlâ dünün yatsısı
+const bTam=(s=1e9)=>Object.entries(bh.g).filter(([d,v])=>+d<s&&v===31).length;
+const bAcik=d=>Math.min(RENK.length,1+Math.floor(bTam(d)/7));
+const bRenk=d=>RENK[((d*7)%5+d)%bAcik(d)];
+const bGul=(d,n)=>`bahce/gul${n}${n>3?'-'+bRenk(d):''}.webp`;
+const bSave=()=>store.set('bahce',bh);
+function bZikir(){const d=bBugun(now());bh.z[d]=(bh.z[d]||0)+1;bSave()}
+// Dikim yerleri: fotoğraftaki toprağın içinde, arkadan öne [x, y, boy]
+const YER=[[1640,170,600,6],[1705,190,790,7],[1775,330,1010,7],[1850,370,1230,7],[1935,440,1290,5]].flatMap(([y,a,b,n],r)=>Array.from({length:n},(_,i)=>[(a+(b-a)*(i+(r%2?.75:.35))/n)/1449,(y+((i*37)%5-2)*7)/2576,(165+r*36)/2576]));
+const YSIRA=[...YER.keys()].sort((a,b)=>((a*13+5)%32)-((b*13+5)%32));
+function drawBahce(){
+  const t=now(),p=place(),bu=bBugun(t),d=bGun??bu,g=bh.g[d]||0,n=bBit(g),x=times(p,d-bDayNo(t),t),ge=d<bu,bek=BV.map(([i])=>t>=x[i]);
+  const kalan=BV.filter((_,j)=>!(g>>j&1)).length,dt=new Date(d*864e5+432e5),ad=d===bu?'Bugünün':fmt(dt,'UTC',{weekday:'long'})+' gününün';
+  if(bYeni&&n===5&&matchMedia('(prefers-reduced-motion:reduce)').matches)bYeni=false;
+  const yerde=n===5&&!bYeni; // açan gül bahçedeki yerinde durur
+  $('#bhD').textContent=n===5?(yerde?`${ad} gülü bahçede yerini aldı`:`${ad} gülü açtı`):ge?(n?`${ad} gülü ${n===4?'tomurcukta':'yarım'} kaldı`:'O gün işaretlenmemiş'):n?`Gülün açmasına ${kalan} vakit kaldı`:'Tohum toprakta, ilk vakti bekliyor';
+  let seri=0;for(let q=(bh.g[bu]===31?bu:bu-1);bh.g[q]===31;q--)seri++;
+  const ay=fmt(dt,'UTC',{month:'long'}),ilk=d-(dt.getUTCDate()-1),son=ilk+new Date(Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth()+1,0)).getUTCDate();
+  let acan=0;for(let q=ilk;q<son;q++)if(bh.g[q]===31)acan++;
+  const tm=bTam(),nx=RAD[1+Math.floor(tm/7)];
+  $('#bhA').textContent=(seri>1?`${seri} gündür beş vakit tamam`:(acan?`${ay} bahçesinde ${acan} gül`:`${ay} bahçesi seni bekliyor`))+(nx?`. ${7-tm%7} tam gün sonra ${nx} gül`:'');
+  $('#bhG').innerHTML=[6,5,4,3,2,1,0].map(k=>{const q=bu-k,c=bBit(bh.g[q]||0),e=new Date(q*864e5+432e5);return`<button data-d="${q}" aria-pressed="${q===d}" aria-label="${fmt(e,'UTC',{day:'numeric',month:'long',weekday:'long'})}, ${c} vakit"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="15" pathLength="100" class="d" style="stroke-dasharray:${c*20} 100"/></svg><b>${e.getUTCDate()}</b></button>`}).join('');
+  $('#bhV').innerHTML=BV.map(([i,a],j)=>{const v=g>>j&1,k=(bh.k[d]||0)>>j&1;return`<button data-j="${j}" aria-pressed="${!!v}" ${bek[j]?'':'disabled'} aria-label="${a} ${v?'kılındı':'kılınmadı'}"><i>${cz(v?'<path d="M5.500 12.500l4.500 4.500 9-10"/>':VK[i])}</i>${a}<small>${k&&!v?'Kazada':hm(x[i],p.tz)}</small></button>`}).join('');
+  const ek=ge?31&~g&~(bh.k[d]||0):0;$('#bhK').hidden=!ek;$('#bhK').textContent=`Eksik ${bBit(ek)} vakti kazaya ekle`;
+  // Sahne
+  const W=innerWidth,H=innerHeight,dip=$('#bhP').getBoundingClientRect().top-(ek?62:14),ust=$('.bbs').getBoundingClientRect().bottom+8,h=Math.max(W/.5625,H,(H-dip)/.216),w=h*.5625,sol=(W-w)/2+w*-.02,uy=H-h;
+  Object.assign($('#bagF').style,{width:w+'px',height:h+'px',left:sol+'px',top:uy+'px'});
+  const kon=(fx,fy,boy,src,cls,z)=>{const bw=boy*497/800;return`<img src="${src}" alt="" class="${cls}" style="left:${(sol+fx*w-bw/2).toFixed(1)}px;top:${(uy+fy*h-boy*.888).toFixed(1)}px;height:${boy.toFixed(1)}px;z-index:${z}">`};
+  let html='';for(let q=ilk;q<son;q++){const c=bBit(bh.g[q]||0);if((q===d&&!yerde)||!c||q>bu)continue;const[fx,fy,b]=YER[YSIRA[q-ilk]];html+=kon(fx,fy,b*h*(c<3?.9:1),bGul(q,c),q===d?'k sec':'k',Math.round(fy*1000))}
+  const by=uy+.784*h,boy=Math.min((by-ust)/.86,h*.46);
+  if(!yerde){ // Günün gülü: toprak sabit durur, bitki üstünde uzar. Son iki adımda gövde aynı kalır, yalnız tepe açılır.
+    const bw=boy*497/800,im=(k,c)=>`<img src="${bGul(d,k)}" alt="" class="${c}">`,y=bYeni;
+    const eski=y&&(n===2||n>3)?im(n-1,'ust git'):'',tepe=y&&n>3,[yx,yy,yb]=YER[YSIRA[d-ilk]];
+    html+=`<div class="b${n===5?' yola':''}" style="--dx:${((yx-.55)*w).toFixed(1)}px;--dy:${(uy+yy*h-by).toFixed(1)}px;--k:${(yb*h/boy).toFixed(4)};left:${(sol+.55*w-bw/2).toFixed(1)}px;top:${(by-boy*.888).toFixed(1)}px;width:${bw.toFixed(1)}px;height:${boy.toFixed(1)}px">${im(n,'dip')}<div class="sal">${eski}${tepe?im(n,'gov gel')+im(n,'bas ac'+n):im(n,'ust'+(y?' uz'+n:''))}</div></div>`}
+  const at=Math.min(24,Math.floor((bh.z[d]||0)/33));let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<at;i++)html+=`<i class="ab" style="left:${(W*(.06+.88*R())).toFixed(0)}px;top:${(ust+(by-ust)*(.12+.8*R())).toFixed(0)}px;animation-delay:-${(R()*9).toFixed(1)}s;animation-duration:${(7+R()*6).toFixed(1)}s"></i>`;
+  if(bYeni&&n===5)for(let i=0;i<16;i++)html+=`<i class="pr" style="left:${(sol+.55*w+(R()-.5)*boy*.4).toFixed(0)}px;top:${(by-boy*.74+(R()-.5)*boy*.24).toFixed(0)}px;--x:${((R()-.5)*150).toFixed(0)}px;--y:${(-30-R()*110).toFixed(0)}px"></i>`;
+  if(bYeni)bSon=performance.now()+(n===5?9000:3600);if((bYeni||performance.now()>bSon)&&$('#bagB').dataset.h!==html){$('#bagB').dataset.h=html;$('#bagB').innerHTML=html}bYeni=false;
+}
+$('#bhG').onclick=e=>{const b=e.target.closest('button');if(!b)return;bSon=0;bGun=+b.dataset.d===bBugun(now())?null:+b.dataset.d;drawBahce();$(`#bhG [data-d="${b.dataset.d}"]`)?.focus({preventScroll:true})};
+$('#bhV').onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j,d=bGun??bBugun(now()),y=(bh.g[d]||0)^(1<<j),art=y>(bh.g[d]||0);if(y)bh.g[d]=y;else delete bh.g[d];bYeni=art;bSon=0;if(art)navigator.vibrate?.(y===31?[40,60,40]:20);bSave();drawBahce();$(`#bhV [data-j="${j}"]`)?.focus({preventScroll:true})};
+$('#bhK').onclick=async()=>{const d=bGun;if(d===null)return;const ek=31&~(bh.g[d]||0)&~(bh.k[d]||0),l=BV.filter((_,j)=>ek>>j&1);if(!l.length||!await ask({title:'Kazaya eklensin mi?',text:l.map(x=>x[1]).join(', ')+' kaza listesine birer borç olarak eklenir.',ok:'Ekle'}))return;kzGeri=null;l.forEach(([,,k])=>{kv(k).n++;kv(k).t=Date.now()});store.set('kaza',kz);bh.k[d]=(bh.k[d]||0)|ek;bSave();drawBahce()};
+$('#bagB').addEventListener('animationend',e=>{if(e.animationName==='yola'){bSon=0;if(view==='bahce')drawBahce()}});
+addEventListener('resize',()=>{if(view==='bahce'){bSon=0;drawBahce()}});
+
 $('#yedekAl').onclick=async()=>{
-  const s='VAKIT1'+btoa(unescape(encodeURIComponent(JSON.stringify({zikir:zs,kaza:kz}))));
+  const s='VAKIT1'+btoa(unescape(encodeURIComponent(JSON.stringify({zikir:zs,kaza:kz,bahce:bh}))));
   try{await navigator.clipboard.writeText(s);$('#yMsg').textContent='Yedek kopyalandı. Notlar’a yapıştırıp saklayın.'}catch{$('#yMsg').textContent='Kopyalanamadı.'}
 };
 $('#yedekYukle').onclick=async()=>{
-  $('#set').close();const v=await ask({title:'Yedekten yükle',text:'Sakladığınız yedek yazısını buraya yapıştırın. Şimdiki kaza ve zikir sayılarının yerine geçer.',value:'',ok:'Yükle',max:200000});if(!v)return;
+  $('#set').close();const v=await ask({title:'Yedekten yükle',text:'Sakladığınız yedek yazısını buraya yapıştırın. Şimdiki kaza, zikir ve bahçe kayıtlarının yerine geçer.',value:'',ok:'Yükle',max:200000});if(!v)return;
   try{
     if(!v.startsWith('VAKIT1'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(6))))),ok=n=>Number.isSafeInteger(n)&&n>=0;
     if(!ok(o.zikir.tes)||!Array.isArray(o.zikir.list)||!o.zikir.list.length||!o.zikir.list.every(x=>ok(x.n)&&typeof x.name==='string'&&/^\w+$/.test(x.id)))throw 0;
     for(const[k]of KZ)if(o.kaza[k]&&!(ok(o.kaza[k].n)&&ok(o.kaza[k].d)))throw 0;
+    const B=o.bahce;if(B&&!['g','z','k'].every(k=>B[k]&&Object.entries(B[k]).every(([a,v])=>/^\d{5}$/.test(a)&&ok(v)&&(k==='z'||v<32))))throw 0;if(B)Object.assign(bh,{g:B.g,z:B.z,k:B.k});store.set('bahce',bh);
     Object.assign(zs,{tab:'tesbih',tes:o.zikir.tes,cur:o.zikir.list[0].id,list:o.zikir.list.map(x=>({id:x.id,name:x.name.slice(0,40),n:x.n}))});
     KZ.forEach(([k])=>{kz[k]=o.kaza[k]?{n:o.kaza[k].n,d:o.kaza[k].d,...(ok(o.kaza[k].t)?{t:o.kaza[k].t}:{})}:{n:0,d:0}});zSave();store.set('kaza',kz);drawView();await ask({title:'Yedek yüklendi'});
   }catch{await ask({title:'Bu yazı bir yedek değil',text:'Yedeğin tamamını kopyaladığınızdan emin olun.'})}

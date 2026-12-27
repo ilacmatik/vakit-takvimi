@@ -17,6 +17,7 @@
 </head>
 <body>
 <div id="gece" aria-hidden="true"><div id="foto"></div><canvas id="yildiz"></canvas></div>
+<div id="bag" aria-hidden="true"><div id="bagF"></div><div id="bagB"></div></div>
 <div id="app">
 <main id="v-vakit" class="view">
   <header class="tb">
@@ -68,7 +69,13 @@
   <section class="pn"><ul id="kzL"></ul></section>
   <div class="dug"><button id="kzTop">Gün olarak ekle</button><button id="kzGeri">Geri al</button></div><p class="ince">Toplu giriş için sayının üstüne dokunun.</p>
 </main>
-<nav id="nav" aria-label="Bölümler"><button data-v="vakit" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Vakitler</button><button data-v="takvim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></svg>Takvim</button><button data-v="zikir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.500" r="1.800"/><circle cx="17.500" cy="7.500" r="1.800"/><circle cx="18" cy="13.500" r="1.800"/><circle cx="6" cy="13.500" r="1.800"/><circle cx="6.500" cy="7.500" r="1.800"/><circle cx="12" cy="17" r="2.200"/><path d="M12 19.500V23"/></svg>Zikir</button><button data-v="kible"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>Kıble</button><button data-v="kaza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>Kaza</button></nav>
+<main id="v-bahce" class="view" hidden>
+  <div class="bbs"><h1 class="bh">Bahçem</h1><p id="bhD"></p><p id="bhA"></p></div>
+  <div id="bhY"></div>
+  <button id="bhK" class="btn" hidden></button>
+  <section id="bhP"><div id="bhG"></div><div id="bhV"></div></section>
+</main>
+<nav id="nav" aria-label="Bölümler"><button data-v="vakit" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Vakitler</button><button data-v="takvim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></svg>Takvim</button><button data-v="zikir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.500" r="1.800"/><circle cx="17.500" cy="7.500" r="1.800"/><circle cx="18" cy="13.500" r="1.800"/><circle cx="6" cy="13.500" r="1.800"/><circle cx="6.500" cy="7.500" r="1.800"/><circle cx="12" cy="17" r="2.200"/><path d="M12 19.500V23"/></svg>Zikir</button><button data-v="bahce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500v-9M12 14c0-3.800-2.500-6-7-6 0 4 2.500 6 7 6ZM12 11.500c0-4 2.500-6.500 7-6.500 0 4.300-2.500 6.500-7 6.500ZM7 20.500h10"/></svg>Bahçem</button><button data-v="kible"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>Kıble</button><button data-v="kaza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>Kaza</button></nav>
 </div>
 <dialog id="set" aria-labelledby="sh">
   <h2 id="sh">Ayarlar</h2>
