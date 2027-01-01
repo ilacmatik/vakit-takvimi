@@ -17,7 +17,7 @@
 </head>
 <body>
 <div id="gece" aria-hidden="true"><div id="foto"></div><canvas id="yildiz"></canvas></div>
-<div id="bag" aria-hidden="true"><div id="bagF"></div><div id="bagB"></div></div>
+<div id="bag" aria-hidden="true"><div id="bagF"><canvas id="bagC"></canvas></div><div id="bagB"></div></div>
 <div id="app">
 <main id="v-vakit" class="view">
   <header class="tb">
@@ -52,6 +52,19 @@
     <label id="titre" hidden aria-hidden="true"><input id="titreIn" type="checkbox" switch tabindex="-1"></label>
   </div>
   <div class="dug" id="zDug"><button id="zBir">Bir azalt</button><button id="zSifir">Sıfırla</button><button id="zDuz">Başlık</button><button id="zSil">Sil</button></div>
+  <div id="gsW" class="oy" hidden>
+    <button id="gsB"><span><b id="gsAd"></b><i id="gsOk"></i></span><em>Değiştir</em></button>
+    <div id="gsA" role="button" tabindex="0"><canvas id="gsC"></canvas><div id="gsG"></div><div id="gsP"></div><div id="gsY"><p id="gsN"></p><p id="gsS"></p></div>
+      <label id="gsT" hidden aria-hidden="true"><input id="gsTi" type="checkbox" switch tabindex="-1"></label></div>
+    <div class="dug"><button id="gsBir">Geri al</button><button id="gsSif">Sıfırla</button><button id="gsDv">Çini duvarı</button></div>
+  </div>
+  <div id="esW" class="oy" hidden>
+    <div class="esU"><div><h2>Esma Yağmuru</h2><p id="esK"></p></div><button id="esL">99 isim</button></div><div class="esc"><i id="esI"></i></div>
+    <div class="tabs" id="esM"></div>
+    <div id="esB"><div id="esY" aria-hidden="true"></div><div id="esC" class="kart" aria-live="polite"></div><p id="esD" role="status"></p></div>
+    <div id="esS"></div>
+    <label class="esh"><span>Hız</span><input type="range" id="esH" min="0" max="5" step="1" aria-label="İniş hızı"><b id="esHt"></b></label>
+  </div>
 </main>
 <main id="v-kible" class="view" hidden>
   <h1 class="bh">Pusula</h1>
@@ -109,6 +122,11 @@
   <form method="dialog"><button class="btn">Tamam</button></form>
 </dialog>
 <dialog id="hv" aria-labelledby="hvT"><h2 id="hvT">Hava durumu</h2><section class="pn wx" id="wbody" aria-label="Hava durumu"></section><form method="dialog"><button class="btn">Kapat</button></form></dialog>
+<dialog id="dv" aria-labelledby="dvT"><h2 id="dvT">Çini duvarı</h2><p id="dvS"></p><ul id="dvL"></ul><button class="btn s" id="dvX">Kapat</button></dialog>
+<dialog id="gd" aria-labelledby="gdT"><form id="gdF" novalidate><h2 id="gdT">Zikir ve çini</h2><div id="gdC"></div><div id="gdD" role="group" aria-label="Çini deseni"></div>
+  <label>Zikrin adı<input id="gdA" class="gir" maxlength="40" autocomplete="off"></label><label>Okunuşu<input id="gdO" class="gir" maxlength="80" autocomplete="off"></label><label>Hedef<input id="gdH" class="gir" inputmode="numeric" maxlength="7" autocomplete="off"></label>
+  <p id="gdM" class="msg" role="status"></p><button class="btn">Kaydet</button><button type="button" class="btn s" id="gdX">Kapat</button><button type="button" class="btn o" id="gdS">Bu zikri sil</button></form></dialog>
+<dialog id="el" aria-labelledby="elT"><h2 id="elT">Esmâ-i Hüsnâ</h2><ol id="elL"></ol><form method="dialog"><button class="btn">Kapat</button></form><button type="button" class="btn o" id="elS">Öğrendiklerimi sıfırla</button></dialog>
 <dialog id="ask" aria-labelledby="askT"><form method="dialog"><h2 id="askT"></h2><p id="askP" class="note"></p><input id="askIn" class="gir" autocomplete="off" enterkeyhint="done"><button class="btn" id="askOk" value="ok"></button><button class="btn o" value="" formnovalidate>Vazgeç</button></form></dialog>
 <dialog id="ip" aria-labelledby="ipT"><h2 id="ipT">Scriptable kurulumu</h2>
   <p class="note">iPhone, web uygulamalarına kilit ekranı sayacı ve özel ses izni vermiyor. Bu işi ücretsiz Scriptable yapıyor. Bir kez kurulur, 10 dakika sürer.</p><p id="ipBu" class="msg">Bu adımları iPhone’dan yapın.</p>
@@ -122,5 +140,7 @@
 <script src="adhan.js"></script>
 <script src="app.js"></script>
 <script src="extras.js"></script>
+<script src="sahne.js"></script>
+<script src="oyun.js"></script>
 </body>
 </html>
