@@ -11,5 +11,6 @@ Aile için namaz vakitleri ve hava durumu uygulaması (PWA).
 - Görünüm: Ankara gecesi fotoğrafı, gerçek evresinde ay.
 - Bahçem: beş vakit beş adımda büyüyen gül ve lale. Her tam gün bahçeye bir çiçek (son 31 gün durur), her 7 tam günde yeni tür, her 33 zikirde bir ateş böceği, Esma Yağmuru'nda öğrenilen her 33 isimde bir kelebek. Arka plan vakte göre sabah, gündüz, akşam ve gece olur. Kayıt yalnızca cihazda.
 - Çini: her zikir yedi desenden birinin bir parçasını boyar, bitenler çini duvarında toplanır. Desenler ilk kullanımda iner, sonra çevrimdışı açılır.
+- Ebru: her zikirde suya boya düşer, parmakla kıvrılır; lale, papatya, yürek, battal, taraklı ve bülbül yuvası. Biten ebrular telefonda saklanır, resim olarak paylaşılır. Boyanın hareketi `ebru.js` içinde hesaplanır.
 - Esma Yağmuru: 99 ismi okunuşu ve anlamıyla öğreten oyun, hızı ayarlanır.
 - `iphone/vakit.js`: iPhone'daki ücretsiz Scriptable uygulaması için kilit ekranı ve ana ekran widget'ı, ayrı sesli yerel bildirimler.

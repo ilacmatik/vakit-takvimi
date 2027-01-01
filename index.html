@@ -58,6 +58,12 @@
       <label id="gsT" hidden aria-hidden="true"><input id="gsTi" type="checkbox" switch tabindex="-1"></label></div>
     <div class="dug"><button id="gsBir">Geri al</button><button id="gsSif">Sıfırla</button><button id="gsDv">Çini duvarı</button></div>
   </div>
+  <div id="ebW" class="oy" hidden>
+    <button id="ebB"><span><b id="ebAd"></b><i id="ebOk"></i></span><em>Değiştir</em></button>
+    <div id="ebA" role="button" tabindex="0"><div id="ebK"><canvas id="ebC"></canvas></div><img id="ebP" alt="" hidden><div id="ebY"><p id="ebN"></p><p id="ebS"></p></div>
+      <label id="ebT" hidden aria-hidden="true"><input id="ebTi" type="checkbox" switch tabindex="-1"></label></div>
+    <div class="dug"><button id="ebG">Geri al</button><button id="ebR">Sıfırla</button><button id="ebE">Ebrularım</button></div>
+  </div>
   <div id="esW" class="oy" hidden>
     <div class="esU"><div><h2>Esma Yağmuru</h2><p id="esK"></p></div><button id="esL">99 isim</button></div><div class="esc"><i id="esI"></i></div>
     <div class="tabs" id="esM"></div>
@@ -122,6 +128,11 @@
   <form method="dialog"><button class="btn">Tamam</button></form>
 </dialog>
 <dialog id="hv" aria-labelledby="hvT"><h2 id="hvT">Hava durumu</h2><section class="pn wx" id="wbody" aria-label="Hava durumu"></section><form method="dialog"><button class="btn">Kapat</button></form></dialog>
+<dialog id="eu" aria-labelledby="euT"><form id="euF" novalidate><h2 id="euT">Zikir ve ebru</h2><div id="euD" role="group" aria-label="Ebru çeşidi"></div><div id="euP" role="group" aria-label="Renkler"></div><div id="euC"></div>
+  <label>Zikrin adı<input id="euA" class="gir" maxlength="40" autocomplete="off"></label><label>Okunuşu<input id="euO" class="gir" maxlength="80" autocomplete="off"></label><label>Hedef<input id="euH" class="gir" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+  <p id="euM" class="msg" role="status"></p><button class="btn">Kaydet</button><button type="button" class="btn s" id="euX">Kapat</button></form></dialog>
+<dialog id="eg" aria-labelledby="egT"><h2 id="egT">Ebrularım</h2><p id="egS"></p><ul id="egL"></ul><button class="btn s" id="egX">Kapat</button></dialog>
+<dialog id="ev" aria-labelledby="evT"><h2 id="evT"></h2><img id="evI" alt=""><button class="btn" id="evP">Paylaş</button><button class="btn s" id="evX">Kapat</button><button class="btn o" id="evS">Sil</button></dialog>
 <dialog id="dv" aria-labelledby="dvT"><h2 id="dvT">Çini duvarı</h2><p id="dvS"></p><ul id="dvL"></ul><button class="btn s" id="dvX">Kapat</button></dialog>
 <dialog id="gd" aria-labelledby="gdT"><form id="gdF" novalidate><h2 id="gdT">Zikir ve çini</h2><div id="gdC"></div><div id="gdD" role="group" aria-label="Çini deseni"></div>
   <label>Zikrin adı<input id="gdA" class="gir" maxlength="40" autocomplete="off"></label><label>Okunuşu<input id="gdO" class="gir" maxlength="80" autocomplete="off"></label><label>Hedef<input id="gdH" class="gir" inputmode="numeric" maxlength="7" autocomplete="off"></label>
@@ -142,5 +153,6 @@
 <script src="extras.js"></script>
 <script src="sahne.js"></script>
 <script src="oyun.js"></script>
+<script src="ebru.js"></script>
 </body>
 </html>

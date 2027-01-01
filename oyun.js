@@ -236,8 +236,8 @@ function drawEsma(){if(!eq)eYeni();else if(!$('#esC').childElementCount)eCiz()}
 // ---------- Zikir sayfasına bağlama
 let oAcik='';
 function drawOyun(k){ // k: gul, esma ya da boş
-  $('#gsW').hidden=k!=='gul';$('#esW').hidden=k!=='esma';const ilk=oAcik!==k;oAcik=k;
-  if(k==='gul')drawGul();else if(k==='esma'){drawEsma();if(ilk)eCiz()}else clearTimeout(eT);
+  $('#gsW').hidden=k!=='gul';$('#ebW').hidden=k!=='ebru';$('#esW').hidden=k!=='esma';const ilk=oAcik!==k;oAcik=k;
+  if(k==='gul')drawGul();else if(k==='ebru')drawEbru();else if(k==='esma'){drawEsma();if(ilk)eCiz()}else clearTimeout(eT);
 }
-addEventListener('resize',()=>{if(view!=='zikir')return;if(zs.tab==='gul')drawGul();else if(zs.tab==='esma')eDus()});
+addEventListener('resize',()=>{if(view!=='zikir')return;if(zs.tab==='gul')drawGul();else if(zs.tab==='ebru')drawEbru();else if(zs.tab==='esma')eDus()});
 if(view==='zikir')drawView();
