@@ -10,6 +10,7 @@ Aile için namaz vakitleri ve hava durumu uygulaması (PWA).
 - Kerahat: güneş doğduktan sonra 45, öğleden önce 10, akşamdan önce 45 dakika.
 - Görünüm: Ankara gecesi fotoğrafı, gerçek evresinde ay.
 - Bahçem: beş vakit beş adımda büyüyen gül ve lale. Her tam gün bahçeye bir çiçek (son 31 gün durur), her 7 tam günde yeni tür, her 33 zikirde bir ateş böceği, Esma Yağmuru'nda öğrenilen her 33 isimde bir kelebek. Arka plan vakte göre sabah, gündüz, akşam ve gece olur. Kayıt yalnızca cihazda.
+- Bahçenin kuşu (`kus.js`): tam günlerle yumurtadan kızılgerdana büyür (3, 7, 14, 21 gün), sonra her 7 tam günde gül, tüy ya da lale tohumu getirir. Gün kaçırınca bekler, geri gitmez. Ötüşü telefonda üretilir, kapatılabilir.
 - Bayrama Doğru: Ramazan boyunca camiye giden yol. Tutulan her oruç bir fener yakar, iftara ve imsaka geri sayar, tutulamayan gün istenirse oruç kazasına eklenir. Bahçem sayfasındaki düğmeden açılır. Ramazan tarihi `extras.js` içindeki `RAMAZAN` satırındadır, her yıl güncellenir.
 - Çini: her zikir yedi desenden birinin bir parçasını boyar, bitenler çini duvarında toplanır. Desenler ilk kullanımda iner, sonra çevrimdışı açılır.
 - Ebru: her zikirde suya boya düşer, parmakla kıvrılır; lale, papatya, yürek, battal, taraklı ve bülbül yuvası. Biten ebrular telefonda saklanır, resim olarak paylaşılır. Boyanın hareketi `ebru.js` içinde hesaplanır.

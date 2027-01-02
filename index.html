@@ -17,7 +17,7 @@
 </head>
 <body>
 <div id="gece" aria-hidden="true"><div id="foto"></div><canvas id="yildiz"></canvas></div>
-<div id="bag" aria-hidden="true"><div id="bagF"><canvas id="bagC"></canvas></div><div id="bagB"></div></div>
+<div id="bag" aria-hidden="true"><div id="bagF"><canvas id="bagC"></canvas></div><div id="bagB"></div><div id="kuK"><img id="kuD" alt=""><div class="kuS"><img id="kuI" alt=""><canvas id="kuC"></canvas><i id="kuH" hidden></i></div></div><div id="kuF" hidden><i class="ku"></i><i class="kg"></i><i class="kh" hidden></i><i class="kn"></i></div></div>
 <div id="app">
 <main id="v-vakit" class="view">
   <header class="tb">
@@ -91,6 +91,7 @@
 </main>
 <main id="v-bahce" class="view" hidden>
   <div class="bbs"><div class="bht"><h1 class="bh" id="bhB">Bahçem</h1><button id="bmB"></button></div><p id="bhD"></p><p id="bhA"></p><p id="yB"></p><p id="yA_"></p></div>
+  <button id="kuB"></button><button id="kuA"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div id="bhY"></div>
   <button id="bhK" class="btn" hidden></button>
   <section id="bhP"><div id="bhG"></div><div id="bhV"></div></section>
@@ -148,6 +149,12 @@
   <label>Zikrin adı<input id="gdA" class="gir" maxlength="40" autocomplete="off"></label><label>Okunuşu<input id="gdO" class="gir" maxlength="80" autocomplete="off"></label><label>Hedef<input id="gdH" class="gir" inputmode="numeric" maxlength="7" autocomplete="off"></label>
   <p id="gdM" class="msg" role="status"></p><button class="btn">Kaydet</button><button type="button" class="btn s" id="gdX">Kapat</button><button type="button" class="btn o" id="gdS">Bu zikri sil</button></form></dialog>
 <dialog id="el" aria-labelledby="elT"><h2 id="elT">Esmâ-i Hüsnâ</h2><ol id="elL"></ol><form method="dialog"><button class="btn">Kapat</button></form><button type="button" class="btn o" id="elS">Öğrendiklerimi sıfırla</button></dialog>
+<dialog id="kd" aria-labelledby="kdT" tabindex="-1"><form id="kdF" novalidate><h2 id="kdT"></h2><div id="kdR"></div><p id="kdS"></p><ol id="kdA"></ol>
+  <label class="ust">Kuşunun adı<input id="kdI" class="gir" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="Bir ad yaz"></label>
+  <label class="tg"><input type="checkbox" id="kdO"><span>Dokununca ötsün</span></label>
+  <section id="kdG"><h3>Getirdiği tüyler</h3><ul id="kdL"></ul><p id="kdC"></p></section>
+  <p class="note">Beş vakti işaretlediğin her gün kuşun biraz daha büyür. Gün kaçırırsan olduğu yerde bekler.</p>
+  <button class="btn">Tamam</button></form></dialog>
 <dialog id="ask" aria-labelledby="askT"><form method="dialog"><h2 id="askT"></h2><p id="askP" class="note"></p><input id="askIn" class="gir" autocomplete="off" enterkeyhint="done"><button class="btn" id="askOk" value="ok"></button><button class="btn o" value="" formnovalidate>Vazgeç</button></form></dialog>
 <dialog id="ip" aria-labelledby="ipT"><h2 id="ipT">Scriptable kurulumu</h2>
   <p class="note">iPhone, web uygulamalarına kilit ekranı sayacı ve özel ses izni vermiyor. Bu işi ücretsiz Scriptable yapıyor. Bir kez kurulur, 10 dakika sürer.</p><p id="ipBu" class="msg">Bu adımları iPhone’dan yapın.</p>
@@ -165,5 +172,6 @@
 <script src="yol.js"></script>
 <script src="oyun.js"></script>
 <script src="ebru.js"></script>
+<script src="kus.js"></script>
 </body>
 </html>
