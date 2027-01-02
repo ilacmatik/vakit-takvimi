@@ -153,6 +153,7 @@ function gokCiz(W,H){
 }
 // Tek ekran: kaydırma yok. Yer artarsa güneş çizgisi de görünür. Çok alçak ekranda kaydırmaya izin var.
 function fit(){
+  if(typeof yEv==='function')yEv();
   fotoYer();
   const h=document.documentElement;h.classList.remove('tall','low');
   if(innerHeight<440){h.classList.add('low');return}

@@ -29,6 +29,7 @@
     <p id="nname"></p><p id="ntime"></p><p id="nleft"></p><p id="krh"></p>
     <div id="buy"><b id="b1"></b><i>:</i><b id="b2"></b><span id="e1"></span><span id="e2"></span></div>
   </section>
+  <button id="yEv" hidden></button>
   <div class="iki"><section class="pn vk" aria-labelledby="pt"><div class="ph"><h2 id="pt"></h2><span id="date"></span></div>
     <div id="curve" aria-hidden="true"></div><ol id="rows"></ol>
   </section>
@@ -89,10 +90,16 @@
   <div class="dug"><button id="kzTop">Gün olarak ekle</button><button id="kzGeri">Geri al</button></div><p class="ince">Toplu giriş için sayının üstüne dokunun.</p>
 </main>
 <main id="v-bahce" class="view" hidden>
-  <div class="bbs"><h1 class="bh">Bahçem</h1><p id="bhD"></p><p id="bhA"></p></div>
+  <div class="bbs"><div class="bht"><h1 class="bh" id="bhB">Bahçem</h1><button id="bmB"></button></div><p id="bhD"></p><p id="bhA"></p><p id="yB"></p><p id="yA_"></p></div>
   <div id="bhY"></div>
   <button id="bhK" class="btn" hidden></button>
   <section id="bhP"><div id="bhG"></div><div id="bhV"></div></section>
+  <section id="yP" hidden>
+    <div id="ySay"><div><span id="yAd"></span><b id="yKal"></b></div><dl><div><dt>İmsak</dt><dd id="yIm"></dd></div><div><dt>İftar</dt><dd id="yIf"></dd></div></dl></div>
+    <button id="ySof" hidden><img id="ySofI" alt=""><span><b>Hayırlı iftarlar</b><small>İftar duasını göster</small></span></button>
+    <p id="yNot" hidden></p>
+    <div class="yd"><button class="btn" id="yYak"></button><button class="btn s" id="yGn">Günler</button><button class="btn s" id="yDr" hidden>Gezintiyi bitir</button></div>
+  </section>
 </main>
 <nav id="nav" aria-label="Bölümler"><button data-v="vakit" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Vakitler</button><button data-v="takvim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></svg>Takvim</button><button data-v="zikir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.500" r="1.800"/><circle cx="17.500" cy="7.500" r="1.800"/><circle cx="18" cy="13.500" r="1.800"/><circle cx="6" cy="13.500" r="1.800"/><circle cx="6.500" cy="7.500" r="1.800"/><circle cx="12" cy="17" r="2.200"/><path d="M12 19.500V23"/></svg>Zikir</button><button data-v="bahce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500v-9M12 14c0-3.800-2.500-6-7-6 0 4 2.500 6 7 6ZM12 11.500c0-4 2.500-6.500 7-6.500 0 4.300-2.500 6.500-7 6.500ZM7 20.500h10"/></svg>Bahçem</button><button data-v="kible"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>Kıble</button><button data-v="kaza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>Kaza</button></nav>
 </div>
@@ -128,6 +135,9 @@
   <form method="dialog"><button class="btn">Tamam</button></form>
 </dialog>
 <dialog id="hv" aria-labelledby="hvT"><h2 id="hvT">Hava durumu</h2><section class="pn wx" id="wbody" aria-label="Hava durumu"></section><form method="dialog"><button class="btn">Kapat</button></form></dialog>
+<dialog id="yg" aria-labelledby="ygT"><h2 id="ygT">Oruç günleri</h2><p id="ygS"></p><div id="ygL"></div><button class="btn s" id="ygX">Kapat</button></dialog>
+<dialog id="yi" aria-labelledby="yiT"><h2 id="yiT"></h2><p id="yiS"></p><button class="btn" id="yi1">Tuttum, feneri yak</button><button class="btn s" id="yi2">Tutamadım</button><button class="btn s" id="yi0">İşareti kaldır</button><button class="btn s" id="yiX">Kapat</button></dialog>
+<dialog id="ys" aria-labelledby="ysT"><img id="ysI" alt="Hurma, su, zeytin ve pideden iftar sofrası"><h2 id="ysT">Hayırlı iftarlar</h2><p class="du">Allahümme leke sumtü ve alâ rızkıke eftartü.</p><p>Allah’ım, senin rızan için oruç tuttum, senin rızkınla orucumu açtım.</p><p class="kay2">Ebû Dâvûd, Savm, 22</p><button class="btn s" id="ysX">Kapat</button></dialog>
 <dialog id="eu" aria-labelledby="euT"><form id="euF" novalidate><h2 id="euT">Zikir ve ebru</h2><div id="euD" role="group" aria-label="Ebru çeşidi"></div><div id="euP" role="group" aria-label="Renkler"></div><div id="euC"></div>
   <label>Zikrin adı<input id="euA" class="gir" maxlength="40" autocomplete="off"></label><label>Okunuşu<input id="euO" class="gir" maxlength="80" autocomplete="off"></label><label>Hedef<input id="euH" class="gir" inputmode="numeric" maxlength="5" autocomplete="off"></label>
   <p id="euM" class="msg" role="status"></p><button class="btn">Kaydet</button><button type="button" class="btn s" id="euX">Kapat</button></form></dialog>
@@ -152,6 +162,7 @@
 <script src="app.js"></script>
 <script src="extras.js"></script>
 <script src="sahne.js"></script>
+<script src="yol.js"></script>
 <script src="oyun.js"></script>
 <script src="ebru.js"></script>
 </body>
