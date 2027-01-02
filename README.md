@@ -13,6 +13,6 @@ Aile için namaz vakitleri ve hava durumu uygulaması (PWA).
 - Bahçenin kuşu (`kus.js`): tam günlerle yumurtadan kızılgerdana büyür (3, 7, 14, 21 gün), sonra her 7 tam günde gül, tüy ya da lale tohumu getirir. Gün kaçırınca bekler, geri gitmez. Ötüşü telefonda üretilir, kapatılabilir.
 - Bayrama Doğru: Ramazan boyunca camiye giden yol. Tutulan her oruç bir fener yakar, iftara ve imsaka geri sayar, tutulamayan gün istenirse oruç kazasına eklenir. Bahçem sayfasındaki düğmeden açılır. Ramazan tarihi `extras.js` içindeki `RAMAZAN` satırındadır, her yıl güncellenir.
 - Çini: her zikir yedi desenden birinin bir parçasını boyar, bitenler çini duvarında toplanır. Desenler ilk kullanımda iner, sonra çevrimdışı açılır.
-- Ebru: her zikirde suya boya düşer, parmakla kıvrılır; lale, papatya, yürek, battal, taraklı ve bülbül yuvası. Biten ebrular telefonda saklanır, resim olarak paylaşılır. Boyanın hareketi `ebru.js` içinde hesaplanır.
+- Ebru: her zikirde suya boya düşer, parmakla kıvrılır; lale, papatya, yürek, battal, taraklı ve bülbül yuvası. Biten ebrular telefonda saklanır, resim olarak paylaşılır. Boyanın hareketi `ebru.js` içinde hesaplanır. 12 çeşit, 8 renk takımı ve Sürpriz; çiçeğin yeri, boyu ve sayısı her teknede değişir (`wDesen`). Biten ebrunun tarifi önce `vt.ebruBek`'e yazılır, resim sonra saklanır.
 - Esma Yağmuru: 99 ismi okunuşu ve anlamıyla öğreten oyun, hızı ayarlanır.
 - `iphone/vakit.js`: iPhone'daki ücretsiz Scriptable uygulaması için kilit ekranı ve ana ekran widget'ı, ayrı sesli yerel bildirimler.
